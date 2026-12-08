@@ -58,7 +58,159 @@
         <p id="tourStepText"></p>
         <button id="tourNextBtn" type="button" onclick="nextSpotlightStep()">Weiter</button>
     </div>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span id="micDot" class="mic-dot" title="Mikrofonstatus"></span>
+            <span class="brand-title">No FYR</span>
+        </div>
+        <div class="top-actions">
+            <div id="timer">00:00</div>
+            <button id="briefingBtn" type="button" onclick="toggleGuide(true)">? Briefing</button>
+        </div>
+    </header>
 
+    <main class="container">
+        <section class="status-card">
+            <div id="statusText">Bereit.</div>
+            <div id="liveHeardBox" class="hidden"></div>
+        </section>
+
+        <section id="scenarioSelectBar" class="option-bar">
+            <label for="scenarioSelect">Fallauswahl</label>
+            <select id="scenarioSelect" onchange="onScenarioSelectChange()">
+                <option value="random">Zufällig (Standard-Training)</option>
+            </select>
+            <span id="scenarioModeBadge" class="badge">Zufall</span>
+        </section>
+
+        <section id="pneumoOptionBar" class="option-bar">
+            <span>Entlastungspunktion (Spannungspneumothorax)</span>
+            <button id="pneumoToggleBtn" type="button" onclick="toggleTensionPneumo()">AUS</button>
+        </section>
+
+        <section class="controls-row">
+            <button id="startBtn" type="button" onclick="startScenario()">Einsatzübernahme</button>
+            <button id="nextScenarioBtn" type="button" class="hidden" onclick="startScenario()">Nächster Einsatz</button>
+        </section>
+
+        <section id="schemaBar" class="schema-bar" aria-label="xABCDE-Status">
+            <span id="pill-x" class="pill">x</span>
+            <span id="pill-a" class="pill">A</span>
+            <span id="pill-b" class="pill">B</span>
+            <span id="pill-c" class="pill">C</span>
+            <span id="pill-d" class="pill">D</span>
+            <span id="pill-e" class="pill">E</span>
+        </section>
+
+        <div id="rrBanner" class="banner hidden">
+            <span id="rrLabel">Messung läuft</span>: <strong id="rrCountdown">10</strong>s
+        </div>
+
+        <div id="aedBanner" class="banner hidden">
+            <div id="aedTitle">AED</div>
+            <div id="aedSub"></div>
+            <div id="aedTimer">02:00</div>
+            <button id="shockBtn" type="button" class="hidden" onclick="deliverAedShock()">SCHOCK</button>
+        </div>
+
+        <section id="heroBox" class="card hidden"></section>
+
+        <section id="dispatchBox" class="card hidden">
+            <div class="card-title">Einsatzmeldung</div>
+            <p id="dispatchText"></p>
+        </section>
+
+        <section id="logCard" class="card hidden">
+            <div class="card-title">Funk- & Einsatzprotokoll</div>
+            <div id="logBox" class="log-box"></div>
+        </section>
+
+        <section id="handoverCard" class="card hidden">
+            <div class="card-title">RTW-Übergabe</div>
+            <div class="handover-tags">
+                <span id="hoTag-diag" class="ho-tag">Verdacht</span>
+                <span id="hoTag-abcde" class="ho-tag">xABCDE</span>
+                <span id="hoTag-vitals" class="ho-tag">Vitalwerte</span>
+                <span id="hoTag-actions" class="ho-tag">Maßnahmen</span>
+                <span id="hoTag-sampler" class="ho-tag">SAMPLER</span>
+            </div>
+            <p id="handoverLiveText">Warte auf deine gesprochene Übergabe...</p>
+            <button type="button" onclick="evaluateHandover()">Übergabe fertig</button>
+        </section>
+
+        <section id="debriefCard" class="card hidden">
+            <div class="debrief-header">
+                <span class="card-title">Debriefing</span>
+                <div class="debrief-metrics">
+                    <span id="debriefTime" class="metric-pill">Zeit: 00:00</span>
+                    <span id="debriefScore" class="metric-pill">Übergabe: 0%</span>
+                </div>
+            </div>
+            <p id="debriefSummaryText"></p>
+            <p id="debriefDiagnosisText"></p>
+
+            <div class="debrief-block">
+                <div class="debrief-label">Blutungskontrolle (X)</div>
+                <div id="debriefBleedContent"></div>
+            </div>
+
+            <div class="debrief-block">
+                <div class="debrief-label">RTW-Übergabe Auswertung</div>
+                <div id="debriefHandoverStructure"></div>
+                <p id="debriefHandoverTranscript"></p>
+                <div id="debriefHandoverKeywords" class="chip-row"></div>
+            </div>
+
+            <div class="debrief-block">
+                <div class="debrief-label">Durchgeführte Maßnahmen</div>
+                <div id="debriefDoneList" class="chip-row"></div>
+            </div>
+
+            <div id="debriefMissingBlock" class="debrief-block">
+                <div class="debrief-label">Fehlende Maßnahmen & Hinweise</div>
+                <ul id="debriefMissingList"></ul>
+            </div>
+
+            <div id="ratingControls" class="rating-row hidden">
+                <button type="button" onclick="rateScenario(true)">Passt (normal)</button>
+                <button type="button" onclick="rateScenario(false)">Öfter üben</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Erststart-Willkommen-Modal -->
+    <div id="welcomeModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <div class="modal-card">
+            <h2 id="welcomeTitle">Willkommen bei No FYR</h2>
+            <p>Hands-free xABCDE-Training und RTW-Übergabe per Sprachsteuerung für First Responder.</p>
+            <div class="modal-actions">
+                <button type="button" onclick="startSpotlightTour()">Tour starten</button>
+                <button type="button" onclick="finishOnboarding()">Überspringen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Briefing-Modal -->
+    <div id="guideModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="modal-card">
+            <h2 id="guideTitle">Briefing & Sprachbefehle</h2>
+            <p>Sprich Befehle wie „Blood-Sweep“, „Atemweg frei“, „Lunge abhören“, „Puls tasten“, „BEFAST“, „SAMPLER“, „Übergabe an den RTW“ und „Übergabe fertig“.</p>
+            <button type="button" onclick="toggleGuide(false)">Schließen</button>
+        </div>
+    </div>
+
+    <!-- Spotlight-Tour -->
+    <div id="tourDimmer" class="hidden" onclick="finishOnboarding()"></div>
+    <div id="tourBox" class="hidden" role="dialog" aria-live="polite">
+        <div id="tourStepBadge"></div>
+        <h3 id="tourStepTitle"></h3>
+        <p id="tourStepText"></p>
+        <div class="tour-actions">
+            <button type="button" onclick="finishOnboarding()">Beenden</button>
+            <button id="tourNextBtn" type="button" onclick="nextSpotlightStep()">Weiter</button>
+        </div>
+    </div>
     <!-- Externe Falldatenbank -->
     <script src="szenarien.js"></script>
 
