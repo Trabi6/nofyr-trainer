@@ -11,6 +11,7 @@ var liveHeardBox = document.getElementById('liveHeardBox');
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var commPaused = false;
 var lowConfidenceCount = 0;
+var mode = "idle";
 
 // Beta-Test: Optionale gezielte Sachverhalts-Auswahl (Standard: "random")
 var selectedScenarioId = "random";
@@ -19,6 +20,25 @@ var isTargetedTestRun = false;
 // Blutungs-Tracking (X) + Buddy-Rueckfrage auf Extremitaet/Stelle + Hals-Wundpacking-Kompression
 var activeBleeds = [];
 var pendingBleedLocationBleedId = null;
+
+function byId(id) {
+    return document.getElementById(id);
+}
+
+function setClassHidden(id, hide) {
+    var el = byId(id);
+    if (el) el.classList.toggle('hidden', !!hide);
+}
+
+function setText(id, text) {
+    var el = byId(id);
+    if (el) el.textContent = text;
+}
+
+function setHtml(id, html) {
+    var el = byId(id);
+    if (el) el.innerHTML = html;
+}
 
 function setStatusMessage(msg, colorHex) {
     if (!statusText) return;
@@ -67,14 +87,14 @@ function playReadyCue() {
 }
 
 function syncOptionBarVisibility() {
-    var bar = document.getElementById('pneumoOptionBar');
-    var selBar = document.getElementById('scenarioSelectBar');
+    var bar = byId('pneumoOptionBar');
+    var selBar = byId('scenarioSelectBar');
     if (bar) bar.classList.toggle('hidden', mode !== "idle");
     if (selBar) selBar.classList.toggle('hidden', mode !== "idle");
 }
 
 function populateScenarioSelector() {
-    var sel = document.getElementById('scenarioSelect');
+    var sel = byId('scenarioSelect');
     if (!sel || typeof SCENARIOS === 'undefined' || !SCENARIOS.length) return;
     var prevVal = sel.value || selectedScenarioId || "random";
     sel.innerHTML = '<option value="random">Zufaellig (Standard-Training)</option>';
@@ -93,7 +113,7 @@ function populateScenarioSelector() {
 }
 
 function updateScenarioBadge() {
-    var badge = document.getElementById('scenarioModeBadge');
+    var badge = byId('scenarioModeBadge');
     if (!badge) return;
     var isTargeted = selectedScenarioId && selectedScenarioId !== "random";
     badge.textContent = isTargeted ? "Beta-Auswahl" : "Zufall";
@@ -101,7 +121,7 @@ function updateScenarioBadge() {
 }
 
 function onScenarioSelectChange() {
-    var sel = document.getElementById('scenarioSelect');
+    var sel = byId('scenarioSelect');
     if (!sel) return;
     selectedScenarioId = sel.value || "random";
     updateScenarioBadge();
@@ -504,7 +524,7 @@ var allowTensionPneumo = false;
 try { allowTensionPneumo = localStorage.getItem('fyr_tension_pneumo_enabled') === '1'; } catch (e) { allowTensionPneumo = false; }
 
 function updatePneumoToggleUi() {
-    var btn = document.getElementById('pneumoToggleBtn');
+    var btn = byId('pneumoToggleBtn');
     if (!btn) return;
     btn.textContent = allowTensionPneumo ? "EIN" : "AUS";
     btn.classList.toggle('active', allowTensionPneumo);
@@ -574,7 +594,7 @@ var hiddenThoraxActive = false, hiddenThoraxType = "", hiddenThoraxLocation = ""
 var hiddenThoraxSearching = false, hiddenThoraxFound = false, hiddenThoraxTreated = false;
 var waitingForRRCount = false, expectedRR = 16;
 var waitingForHRCount = false, expectedHR = 80;
-var mode = "idle", handoverTranscript = "", handoverRawTranscript = "";
+var handoverTranscript = "", handoverRawTranscript = "";
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
 var wakeLock = null;
@@ -584,7 +604,7 @@ updatePneumoToggleUi();
 updateReadyStatusText();
 syncOptionBarVisibility();
 
-// Erststart-Willkommen & 3-Schritte-Spotlight-Tour
+// Erststart-Willkommen & 3-Schritte-Spotlight-Tour (defensiv gegen fehlende Tour-Elemente)
 var tourStepIndex = 0;
 var tourSteps = [
     {
@@ -615,7 +635,7 @@ var tourSteps = [
 
 function clearTourHighlights() {
     for (var i = 0; i < tourSteps.length; i++) {
-        var el = document.getElementById(tourSteps[i].targetId);
+        var el = byId(tourSteps[i].targetId);
         if (el) el.classList.remove('tour-spotlight');
     }
 }
@@ -627,25 +647,25 @@ function renderSpotlightStep(idx) {
         finishOnboarding();
         return;
     }
-    var tourBox = document.getElementById('tourBox');
+    var tourBox = byId('tourBox');
     if (tourBox) {
         tourBox.classList.toggle('tour-pos-bottom', step.position === "bottom");
     }
-    var targetEl = document.getElementById(step.targetId);
+    var targetEl = byId(step.targetId);
     if (targetEl) {
         targetEl.classList.add('tour-spotlight');
         try { targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
     }
-    document.getElementById('tourStepBadge').textContent = step.badge;
-    document.getElementById('tourStepTitle').textContent = step.title;
-    document.getElementById('tourStepText').innerHTML = step.text;
-    document.getElementById('tourNextBtn').textContent = step.btnLabel;
+    setText('tourStepBadge', step.badge);
+    setText('tourStepTitle', step.title);
+    setHtml('tourStepText', step.text);
+    setText('tourNextBtn', step.btnLabel);
 }
 
 function startSpotlightTour() {
-    document.getElementById('welcomeModal').classList.add('hidden');
-    document.getElementById('tourDimmer').classList.remove('hidden');
-    document.getElementById('tourBox').classList.remove('hidden');
+    setClassHidden('welcomeModal', true);
+    setClassHidden('tourDimmer', false);
+    setClassHidden('tourBox', false);
     tourStepIndex = 0;
     renderSpotlightStep(tourStepIndex);
 }
@@ -661,16 +681,16 @@ function nextSpotlightStep() {
 
 function finishOnboarding() {
     clearTourHighlights();
-    var tourBox = document.getElementById('tourBox');
+    var tourBox = byId('tourBox');
     if (tourBox) tourBox.classList.remove('tour-pos-bottom');
-    document.getElementById('welcomeModal').classList.add('hidden');
-    document.getElementById('tourDimmer').classList.add('hidden');
-    document.getElementById('tourBox').classList.add('hidden');
+    setClassHidden('welcomeModal', true);
+    setClassHidden('tourDimmer', true);
+    setClassHidden('tourBox', true);
     try { localStorage.setItem('fyr_onboarding_seen', '1'); } catch (e) {}
 }
 
 function toggleGuide(show) {
-    var modal = document.getElementById('guideModal');
+    var modal = byId('guideModal');
     if (!modal) return;
     if (show) {
         modal.classList.remove('hidden');
@@ -683,12 +703,8 @@ function toggleGuide(show) {
     var seen = false;
     try { seen = localStorage.getItem('fyr_onboarding_seen') === '1'; } catch (e) { seen = false; }
     if (!seen) {
-        function checkFirstStartOnboarding() {
-    var modal = document.getElementById("onboardingModal");
-    if (!modal) return;
-    // restliche Logik nur ausfuehren, wenn modal existiert
-    modal.classList.remove("hidden");
-}
+        var welcome = byId('welcomeModal');
+        if (welcome) welcome.classList.remove('hidden');
     }
 })();
 
@@ -1054,8 +1070,8 @@ function playAedTone(freq, durationMs) {
 }
 
 function addLog(text, type) {
-    var logCard = document.getElementById('logCard');
-    if (logCard) logCard.classList.remove('hidden');
+    setClassHidden('logCard', false);
+    if (!logBox) return;
     var div = document.createElement('div');
     div.className = "log-entry " + (type || "app");
     var prefix = type === "user" ? "Du: " : (type === "buddy" ? "Buddy: " : (type === "alert" ? "ACHTUNG: " : "Lage: "));
@@ -1067,7 +1083,7 @@ function addLog(text, type) {
 function updateSchemaPills() {
     var keys = ["x", "a", "b", "c", "d", "e"];
     for (var i = 0; i < keys.length; i++) {
-        var el = document.getElementById("pill-" + keys[i]);
+        var el = byId("pill-" + keys[i]);
         if (el) el.classList.toggle('done', !!schemaDone[keys[i]]);
     }
 }
@@ -1125,8 +1141,8 @@ function resetAedState() {
     aedShockRecommended = false;
     aedShockCount = 0;
     aedAnalysisCount = 0;
-    var banner = document.getElementById('aedBanner');
-    var shockBtn = document.getElementById('shockBtn');
+    var banner = byId('aedBanner');
+    var shockBtn = byId('shockBtn');
     if (banner) {
         banner.classList.add('hidden');
         banner.classList.remove('shock');
@@ -1141,32 +1157,29 @@ function formatSec(sec) {
 function startAedCycleTimer(silentPhysical) {
     clearInterval(aedCycleInterval);
     aedCycleSeconds = 120;
-    var banner = document.getElementById('aedBanner');
-    var titleEl = document.getElementById('aedTitle');
-    var subEl = document.getElementById('aedSub');
-    var timerEl = document.getElementById('aedTimer');
-    var shockBtn = document.getElementById('shockBtn');
+    var banner = byId('aedBanner');
+    var shockBtn = byId('shockBtn');
 
-    banner.classList.remove('hidden', 'shock');
-    shockBtn.classList.add('hidden');
-    timerEl.textContent = formatSec(aedCycleSeconds);
+    if (banner) banner.classList.remove('hidden', 'shock');
+    if (shockBtn) shockBtn.classList.add('hidden');
+    setText('aedTimer', formatSec(aedCycleSeconds));
 
     if (silentPhysical) {
-        titleEl.textContent = "EIGENER AED-TRAINER AKTIV";
-        subEl.textContent = "App-Sprachausgabe stumm – naechste Analyse in:";
+        setText('aedTitle', "EIGENER AED-TRAINER AKTIV");
+        setText('aedSub', "App-Sprachausgabe stumm – naechste Analyse in:");
     } else {
-        titleEl.textContent = "SMARTPHONE-AED AKTIV";
-        subEl.textContent = "CPR fortsetzen – naechste Analyse in:";
+        setText('aedTitle', "SMARTPHONE-AED AKTIV");
+        setText('aedSub', "CPR fortsetzen – naechste Analyse in:");
     }
 
     aedCycleInterval = setInterval(function() {
         if (mode !== "active") { clearInterval(aedCycleInterval); return; }
         aedCycleSeconds--;
         if (aedCycleSeconds > 0) {
-            timerEl.textContent = formatSec(aedCycleSeconds);
+            setText('aedTimer', formatSec(aedCycleSeconds));
         } else {
             clearInterval(aedCycleInterval);
-            timerEl.textContent = "00:00";
+            setText('aedTimer', "00:00");
             if (silentPhysical) {
                 addLog("2-Minuten-Zyklus um – auf eigenen AED-Trainer achten!", "buddy");
             } else {
@@ -1179,15 +1192,13 @@ function startAedCycleTimer(silentPhysical) {
 function runVirtualAedAnalysis() {
     if (mode !== "active" || aedMode !== "virtual") return;
     aedAnalysisCount++;
-    var banner = document.getElementById('aedBanner');
-    var titleEl = document.getElementById('aedTitle');
-    var subEl = document.getElementById('aedSub');
-    var shockBtn = document.getElementById('shockBtn');
+    var banner = byId('aedBanner');
+    var shockBtn = byId('shockBtn');
 
-    banner.classList.remove('hidden', 'shock');
-    shockBtn.classList.add('hidden');
-    titleEl.textContent = "AED: ANALYSE LAEUFT";
-    subEl.textContent = "Patient nicht beruehren!";
+    if (banner) banner.classList.remove('hidden', 'shock');
+    if (shockBtn) shockBtn.classList.add('hidden');
+    setText('aedTitle', "AED: ANALYSE LAEUFT");
+    setText('aedSub', "Patient nicht beruehren!");
     playAedTone(660, 300);
 
     speak("AED: Herzrhythmus wird analysiert. Patient nicht beruehren!", "app", function() {
@@ -1195,15 +1206,15 @@ function runVirtualAedAnalysis() {
             if (mode !== "active" || aedMode !== "virtual") return;
             aedShockRecommended = aedAnalysisCount === 1 ? (Math.random() < 0.75) : (Math.random() < 0.45);
             if (aedShockRecommended) {
-                banner.classList.add('shock');
-                shockBtn.classList.remove('hidden');
-                titleEl.textContent = "AED: SCHOCK EMPFOHLEN!";
-                subEl.textContent = "Alle weg! Sage 'Schock abgeben' oder druecke SCHOCK.";
+                if (banner) banner.classList.add('shock');
+                if (shockBtn) shockBtn.classList.remove('hidden');
+                setText('aedTitle', "AED: SCHOCK EMPFOHLEN!");
+                setText('aedSub', "Alle weg! Sage 'Schock abgeben' oder druecke SCHOCK.");
                 playAedTone(980, 600);
                 speak("AED: Schock empfohlen. Geraet laedt. Alle weg vom Patienten! Schock jetzt abgeben!", "alert");
             } else {
-                titleEl.textContent = "AED: KEIN SCHOCK EMPFOHLEN";
-                subEl.textContent = "Sofort mit Herzdruckmassage fortfahren!";
+                setText('aedTitle', "AED: KEIN SCHOCK EMPFOHLEN");
+                setText('aedSub', "Sofort mit Herzdruckmassage fortfahren!");
                 playAedTone(520, 350);
                 speak("AED: Kein Schock empfohlen. Sofort mit der Herzdruckmassage fortfahren!", "app");
                 startAedCycleTimer(false);
@@ -1226,17 +1237,14 @@ function deliverAedShock() {
 
 function playBreathingAudio(rrPerMin, soundType) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
-    var banner = document.getElementById('rrBanner');
-    var labelEl = document.getElementById('rrLabel');
-    var countdownEl = document.getElementById('rrCountdown');
-    if (labelEl) labelEl.textContent = "Atemgeraeusch laeuft";
-    banner.classList.remove('hidden');
+    setText('rrLabel', "Atemgeraeusch laeuft");
+    setClassHidden('rrBanner', false);
     var secLeft = 10;
-    countdownEl.textContent = secLeft;
+    setText('rrCountdown', secLeft);
     var cdInterval = setInterval(function() {
         secLeft--;
-        if (secLeft > 0) countdownEl.textContent = secLeft;
-        else { clearInterval(cdInterval); banner.classList.add('hidden'); }
+        if (secLeft > 0) setText('rrCountdown', secLeft);
+        else { clearInterval(cdInterval); setClassHidden('rrBanner', true); }
     }, 1000);
 
     try {
@@ -1273,29 +1281,26 @@ function playBreathingAudio(rrPerMin, soundType) {
         setStatusMessage("10-Sekunden-Messung laeuft... Zaehle mit!", '');
         src.start(now); src.stop(now + duration);
         setTimeout(function() {
-            isSpeaking = false; waitingForRRCount = true; banner.classList.add('hidden');
+            isSpeaking = false; waitingForRRCount = true; setClassHidden('rrBanner', true);
             setStatusMessage("Messung beendet - nenne Atemfrequenz!", '');
             speak("10 Sekunden sind um. Wie hoch ist die Atemfrequenz pro Minute?", "app");
         }, 10200);
     } catch (e) {
-        isSpeaking = false; banner.classList.add('hidden');
+        isSpeaking = false; setClassHidden('rrBanner', true);
         speak("Audio nicht verfuegbar. Atemfrequenz betraegt " + rrPerMin + " pro Minute.", "app");
     }
 }
 
 function playPulseAudio(hrPerMin) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
-    var banner = document.getElementById('rrBanner');
-    var labelEl = document.getElementById('rrLabel');
-    var countdownEl = document.getElementById('rrCountdown');
-    if (labelEl) labelEl.textContent = "Radialispuls-Messung laeuft";
-    banner.classList.remove('hidden');
+    setText('rrLabel', "Radialispuls-Messung laeuft");
+    setClassHidden('rrBanner', false);
     var secLeft = 10;
-    countdownEl.textContent = secLeft;
+    setText('rrCountdown', secLeft);
     var cdInterval = setInterval(function() {
         secLeft--;
-        if (secLeft > 0) countdownEl.textContent = secLeft;
-        else { clearInterval(cdInterval); banner.classList.add('hidden'); }
+        if (secLeft > 0) setText('rrCountdown', secLeft);
+        else { clearInterval(cdInterval); setClassHidden('rrBanner', true); }
     }, 1000);
 
     try {
@@ -1319,12 +1324,12 @@ function playPulseAudio(hrPerMin) {
         isSpeaking = true;
         setStatusMessage("10-Sekunden-Pulsmessung laeuft... Zaehle mit!", '');
         setTimeout(function() {
-            isSpeaking = false; waitingForHRCount = true; banner.classList.add('hidden');
+            isSpeaking = false; waitingForHRCount = true; setClassHidden('rrBanner', true);
             setStatusMessage("Pulsmessung beendet - nenne Pulsfrequenz!", '');
             speak("10 Sekunden sind um. Wie hoch ist die Pulsfrequenz pro Minute?", "app");
         }, 10200);
     } catch (e) {
-        isSpeaking = false; banner.classList.add('hidden');
+        isSpeaking = false; setClassHidden('rrBanner', true);
         speak("Audio nicht verfuegbar. Pulsfrequenz betraegt " + hrPerMin + " pro Minute.", "app");
     }
 }
@@ -1359,7 +1364,7 @@ function initSpeechRecognition() {
     recognition.continuous = !isIOS;
     recognition.interimResults = false;
     recognition.onstart = function() {
-        micDot.classList.add('active');
+        if (micDot) micDot.classList.add('active');
         if (!waitingForRRCount && !waitingForHRCount) {
             if (commPaused) {
                 setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
@@ -1375,11 +1380,11 @@ function initSpeechRecognition() {
         }
     };
     recognition.onend = function() {
-        micDot.classList.remove('active');
+        if (micDot) micDot.classList.remove('active');
         if (mode !== "idle") scheduleMicStart(isIOS ? 350 : 80, isIOS);
     };
     recognition.onerror = function(event) {
-        micDot.classList.remove('active');
+        if (micDot) micDot.classList.remove('active');
         var errCode = (event && event.error) ? event.error : "";
         if (errCode === 'no-speech') return;
         var guidance = getMicErrorGuidance(errCode);
@@ -1476,16 +1481,17 @@ function startScenario() {
         mode = "active";
         syncOptionBarVisibility();
         requestWakeLock();
-        handoverTranscript = ""; handoverRawTranscript = ""; logBox.innerHTML = "";
-        document.getElementById('logCard').classList.remove('hidden');
-        document.getElementById('rrBanner').classList.add('hidden');
-        document.getElementById('handoverCard').classList.add('hidden');
-        document.getElementById('debriefCard').classList.add('hidden');
-        document.getElementById('ratingControls').classList.add('hidden');
-        document.getElementById('nextScenarioBtn').classList.add('hidden');
-        document.getElementById('heroBox').classList.add('hidden');
-        document.getElementById('dispatchBox').classList.remove('hidden');
-        document.getElementById('dispatchText').textContent = currentScenario.dispatch;
+        handoverTranscript = ""; handoverRawTranscript = "";
+        if (logBox) logBox.innerHTML = "";
+        setClassHidden('logCard', false);
+        setClassHidden('rrBanner', true);
+        setClassHidden('handoverCard', true);
+        setClassHidden('debriefCard', true);
+        setClassHidden('ratingControls', true);
+        setClassHidden('nextScenarioBtn', true);
+        setClassHidden('heroBox', true);
+        setClassHidden('dispatchBox', false);
+        setText('dispatchText', currentScenario.dispatch);
         setLiveHeardText("Zuletzt gehoert: warte auf Stimme...", false);
 
         if (isTargetedTestRun) {
@@ -1510,7 +1516,7 @@ function startScenario() {
 
 function updateTimer() {
     var elapsed = Math.floor((Date.now() - startTime) / 1000);
-    document.getElementById('timer').textContent = String(Math.floor(elapsed / 60)).padStart(2, '0') + ":" + String(elapsed % 60).padStart(2, '0');
+    setText('timer', String(Math.floor(elapsed / 60)).padStart(2, '0') + ":" + String(elapsed % 60).padStart(2, '0'));
     if (elapsed === 90 && !interventionDone && !isWorse && mode === "active") {
         isWorse = true;
         if (!isReanimation && currentScenario.canArrest && Math.random() < 0.55) {
@@ -1586,10 +1592,7 @@ function detectClosedLayer(clean) {
 }
 
 function updateLiveHandoverUi() {
-    var liveBox = document.getElementById('handoverLiveText');
-    if (liveBox) {
-        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Uebergabe...";
-    }
+    setText('handoverLiveText', handoverRawTranscript.trim() || "Warte auf deine gesprochene Uebergabe...");
     var st = analyzeHandoverStructure(handoverTranscript);
     var map = {
         "hoTag-diag": st.hasDiagnosis,
@@ -1599,7 +1602,7 @@ function updateLiveHandoverUi() {
         "hoTag-sampler": st.hasSampler
     };
     for (var id in map) {
-        var el = document.getElementById(id);
+        var el = byId(id);
         if (el) el.classList.toggle('hit', !!map[id]);
     }
 }
@@ -2245,7 +2248,7 @@ function triggerHandoverMode() {
     syncOptionBarVisibility();
     requestWakeLock();
     handoverTranscript = ""; handoverRawTranscript = "";
-    document.getElementById('handoverCard').classList.remove('hidden');
+    setClassHidden('handoverCard', false);
     updateLiveHandoverUi();
     setLiveHeardText("RTW-Uebergabe aktiv – sag am Ende 'Uebergabe fertig'", false);
     setStatusMessage("Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.", '');
@@ -2337,7 +2340,7 @@ function evaluateHandover() {
     clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer); clearTimeout(micRestartTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
-    document.getElementById('handoverCard').classList.add('hidden');
+    setClassHidden('handoverCard', true);
 
     var elapsed = Math.floor((Date.now() - startTime) / 1000);
     var hits = 0, hitKeywords = [], missingKeywords = [];
@@ -2403,27 +2406,25 @@ function evaluateHandover() {
         criticalIssues.push("xABCDE-Ebenen nicht vollstaendig abgeschlossen: " + openLayers.join(", "));
     }
 
-    document.getElementById('debriefTime').textContent = "Zeit: " + formatSec(elapsed) + " (" + elapsed + "s)";
-    var scorePill = document.getElementById('debriefScore');
-    scorePill.textContent = "Uebergabe: " + combinedHandoverScore + "%";
-    scorePill.className = "metric-pill " + (combinedHandoverScore >= 75 ? "good" : (combinedHandoverScore >= 45 ? "mid" : "bad"));
+    setText('debriefTime', "Zeit: " + formatSec(elapsed) + " (" + elapsed + "s)");
+    var scorePill = byId('debriefScore');
+    if (scorePill) {
+        scorePill.textContent = "Uebergabe: " + combinedHandoverScore + "%";
+        scorePill.className = "metric-pill " + (combinedHandoverScore >= 75 ? "good" : (combinedHandoverScore >= 45 ? "mid" : "bad"));
+    }
 
     var cleanDispatch = currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, "");
     var modeSuffix = isTargetedTestRun ? " <span style='color:var(--amber);font-size:0.78rem;'>(Beta-Testlauf)</span>" : "";
-    document.getElementById('debriefSummaryText').innerHTML =
-        "<strong>" + currentScenario.title + ":</strong>" + modeSuffix + " " + cleanDispatch;
+    setHtml('debriefSummaryText', "<strong>" + currentScenario.title + ":</strong>" + modeSuffix + " " + cleanDispatch);
+    setText('debriefDiagnosisText', currentScenario.debriefing);
+    setHtml('debriefBleedContent', buildBleedDebriefHtml(elapsed));
 
-    document.getElementById('debriefDiagnosisText').textContent = currentScenario.debriefing;
-    document.getElementById('debriefBleedContent').innerHTML = buildBleedDebriefHtml(elapsed);
-
-    var hoStructEl = document.getElementById('debriefHandoverStructure');
-    var hoTransEl = document.getElementById('debriefHandoverTranscript');
-    var hoKwEl = document.getElementById('debriefHandoverKeywords');
-    hoKwEl.innerHTML = "";
+    var hoKwEl = byId('debriefHandoverKeywords');
+    if (hoKwEl) hoKwEl.innerHTML = "";
 
     if (!handoverRawTranscript.trim()) {
-        hoStructEl.innerHTML = "<span style='color:#fca5a5;'>Es wurde kein gesprochener Uebergabetext aufgezeichnet (entweder wurde vor dem Uebergabe-Modus gesprochen oder die Uebergabe sofort beendet).</span>";
-        hoTransEl.textContent = "„Keine Sprachaufnahme vorhanden.“";
+        setHtml('debriefHandoverStructure', "<span style='color:#fca5a5;'>Es wurde kein gesprochener Uebergabetext aufgezeichnet (entweder wurde vor dem Uebergabe-Modus gesprochen oder die Uebergabe sofort beendet).</span>");
+        setText('debriefHandoverTranscript', "„Keine Sprachaufnahme vorhanden.“");
     } else {
         var structParts = [
             (structureEval.hasDiagnosis ? "&#10003; Verdacht/Grund" : "&#10007; Verdacht/Grund"),
@@ -2432,81 +2433,92 @@ function evaluateHandover() {
             (structureEval.hasActions ? "&#10003; Massnahmen" : "&#10007; Massnahmen"),
             (structureEval.hasSampler ? "&#10003; SAMPLER" : "&#10007; SAMPLER")
         ];
-        hoStructEl.innerHTML = "<strong>Struktur (" + structureEval.structureScore + "%):</strong> " + structParts.join(" &bull; ");
-        hoTransEl.textContent = "Erkannter Text: „" + handoverRawTranscript.trim() + "“";
+        setHtml('debriefHandoverStructure', "<strong>Struktur (" + structureEval.structureScore + "%):</strong> " + structParts.join(" &bull; "));
+        setText('debriefHandoverTranscript', "Erkannter Text: „" + handoverRawTranscript.trim() + "“");
 
-        for (var hk = 0; hk < hitKeywords.length; hk++) {
-            var hChip = document.createElement('span');
-            hChip.className = "chip-done";
-            hChip.textContent = "✓ " + hitKeywords[hk];
-            hoKwEl.appendChild(hChip);
-        }
-        for (var mk = 0; mk < missingKeywords.length; mk++) {
-            var mChip = document.createElement('span');
-            mChip.className = "chip-miss";
-            mChip.textContent = "✗ " + missingKeywords[mk];
-            hoKwEl.appendChild(mChip);
-        }
-    }
-
-    var doneContainer = document.getElementById('debriefDoneList');
-    doneContainer.innerHTML = "";
-    var doneItems = completedActions.slice();
-    var closedLayers = [];
-    for (var c = 0; c < schemaKeys.length; c++) {
-        if (schemaDone[schemaKeys[c]]) closedLayers.push(schemaKeys[c].toUpperCase());
-    }
-    if (closedLayers.length > 0) {
-        doneItems.push("Ebenen abgeschlossen: " + closedLayers.join(", "));
-    }
-    if (doneItems.length === 0) {
-        doneContainer.innerHTML = "<span style='color:#94a3b8;font-size:0.83rem;'>Keine dokumentierten Massnahmen erfasst.</span>";
-    } else {
-        for (var dIdx = 0; dIdx < doneItems.length; dIdx++) {
-            var chip = document.createElement('span');
-            chip.className = "chip-done";
-            chip.textContent = doneItems[dIdx];
-            doneContainer.appendChild(chip);
+        if (hoKwEl) {
+            for (var hk = 0; hk < hitKeywords.length; hk++) {
+                var hChip = document.createElement('span');
+                hChip.className = "chip-done";
+                hChip.textContent = "✓ " + hitKeywords[hk];
+                hoKwEl.appendChild(hChip);
+            }
+            for (var mk = 0; mk < missingKeywords.length; mk++) {
+                var mChip = document.createElement('span');
+                mChip.className = "chip-miss";
+                mChip.textContent = "✗ " + missingKeywords[mk];
+                hoKwEl.appendChild(mChip);
+            }
         }
     }
 
-    var missingBlock = document.getElementById('debriefMissingBlock');
-    var missingList = document.getElementById('debriefMissingList');
-    missingList.innerHTML = "";
-
-    if (criticalIssues.length === 0 && missingKeywords.length === 0) {
-        missingBlock.style.borderLeftColor = "var(--green)";
-        missingBlock.style.borderColor = "rgba(34, 197, 94, 0.4)";
-        missingBlock.style.background = "rgba(34, 197, 94, 0.08)";
-        missingBlock.querySelector('.debrief-label').style.color = "var(--green)";
-        missingBlock.querySelector('.debrief-label').textContent = "Fehlende Massnahmen & Hinweise";
-        var okLi = document.createElement('li');
-        okLi.style.color = "#bbf7d0";
-        okLi.style.fontWeight = "normal";
-        okLi.textContent = "Keine kritischen Luecken – alle Schluesselmassnahmen und Uebergabepunkte wurden erfasst.";
-        missingList.appendChild(okLi);
-    } else {
-        missingBlock.style.borderLeftColor = "var(--red)";
-        missingBlock.style.borderColor = "rgba(239, 68, 68, 0.45)";
-        missingBlock.style.background = "rgba(239, 68, 68, 0.10)";
-        missingBlock.querySelector('.debrief-label').style.color = "var(--red)";
-        missingBlock.querySelector('.debrief-label').textContent = "Fehlende Massnahmen & Hinweise";
-
-        for (var ci = 0; ci < criticalIssues.length; ci++) {
-            var li = document.createElement('li');
-            li.textContent = criticalIssues[ci];
-            missingList.appendChild(li);
+    var doneContainer = byId('debriefDoneList');
+    if (doneContainer) {
+        doneContainer.innerHTML = "";
+        var doneItems = completedActions.slice();
+        var closedLayers = [];
+        for (var c = 0; c < schemaKeys.length; c++) {
+            if (schemaDone[schemaKeys[c]]) closedLayers.push(schemaKeys[c].toUpperCase());
         }
-        if (missingKeywords.length > 0) {
-            var kwLi = document.createElement('li');
-            kwLi.textContent = "In der RTW-Uebergabe nicht genannt: " + missingKeywords.join(", ");
-            missingList.appendChild(kwLi);
+        if (closedLayers.length > 0) {
+            doneItems.push("Ebenen abgeschlossen: " + closedLayers.join(", "));
+        }
+        if (doneItems.length === 0) {
+            doneContainer.innerHTML = "<span style='color:#94a3b8;font-size:0.83rem;'>Keine dokumentierten Massnahmen erfasst.</span>";
+        } else {
+            for (var dIdx = 0; dIdx < doneItems.length; dIdx++) {
+                var chip = document.createElement('span');
+                chip.className = "chip-done";
+                chip.textContent = doneItems[dIdx];
+                doneContainer.appendChild(chip);
+            }
         }
     }
 
-    document.getElementById('debriefCard').classList.remove('hidden');
-    document.getElementById('ratingControls').classList.remove('hidden');
-    document.getElementById('nextScenarioBtn').classList.remove('hidden');
+    var missingBlock = byId('debriefMissingBlock');
+    var missingList = byId('debriefMissingList');
+    if (missingBlock && missingList) {
+        missingList.innerHTML = "";
+        var lbl = missingBlock.querySelector('.debrief-label');
+
+        if (criticalIssues.length === 0 && missingKeywords.length === 0) {
+            missingBlock.style.borderLeftColor = "var(--green)";
+            missingBlock.style.borderColor = "rgba(34, 197, 94, 0.4)";
+            missingBlock.style.background = "rgba(34, 197, 94, 0.08)";
+            if (lbl) {
+                lbl.style.color = "var(--green)";
+                lbl.textContent = "Fehlende Massnahmen & Hinweise";
+            }
+            var okLi = document.createElement('li');
+            okLi.style.color = "#bbf7d0";
+            okLi.style.fontWeight = "normal";
+            okLi.textContent = "Keine kritischen Luecken – alle Schluesselmassnahmen und Uebergabepunkte wurden erfasst.";
+            missingList.appendChild(okLi);
+        } else {
+            missingBlock.style.borderLeftColor = "var(--red)";
+            missingBlock.style.borderColor = "rgba(239, 68, 68, 0.45)";
+            missingBlock.style.background = "rgba(239, 68, 68, 0.10)";
+            if (lbl) {
+                lbl.style.color = "var(--red)";
+                lbl.textContent = "Fehlende Massnahmen & Hinweise";
+            }
+
+            for (var ci = 0; ci < criticalIssues.length; ci++) {
+                var li = document.createElement('li');
+                li.textContent = criticalIssues[ci];
+                missingList.appendChild(li);
+            }
+            if (missingKeywords.length > 0) {
+                var kwLi = document.createElement('li');
+                kwLi.textContent = "In der RTW-Uebergabe nicht genannt: " + missingKeywords.join(", ");
+                missingList.appendChild(kwLi);
+            }
+        }
+    }
+
+    setClassHidden('debriefCard', false);
+    setClassHidden('ratingControls', false);
+    setClassHidden('nextScenarioBtn', false);
     setStatusMessage("Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.", '');
 
     var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
@@ -2524,7 +2536,7 @@ function rateScenario(isConfident) {
     weights[currentScenario.id] = isConfident ? 1 : 3;
     try { localStorage.setItem('fr_weights', JSON.stringify(weights)); } catch (e) {}
     addLog(isConfident ? "Bewertung: Normaler Rhythmus." : "Bewertung: Erscheint oefter.", "alert");
-    document.getElementById('ratingControls').classList.add('hidden');
+    setClassHidden('ratingControls', true);
 }
 
 function buildFyrAppIcon() {
@@ -2586,8 +2598,8 @@ function buildFyrAppIcon() {
             }
 
             var dataUrl = canvas.toDataURL('image/png');
-            var fav = document.getElementById('appFavicon');
-            var touch = document.getElementById('appTouchIcon');
+            var fav = byId('appFavicon');
+            var touch = byId('appTouchIcon');
             if (fav) fav.href = dataUrl;
             if (touch) touch.href = dataUrl;
 
@@ -2604,7 +2616,7 @@ function buildFyrAppIcon() {
                 ]
             };
             var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            var manifestEl = document.getElementById('appManifest');
+            var manifestEl = byId('appManifest');
             if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
         } catch (e) {}
     };
