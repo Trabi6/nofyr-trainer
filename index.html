@@ -765,7 +765,10 @@
             border: 1px solid rgba(96, 165, 250, 0.28);
             border-radius: 7px;
             padding: 8px 10px;
-            margin: 0 0 14px 0;
+            margin: 0 0 10px 0;
+        }
+        .welcome-tip:last-of-type {
+            margin-bottom: 14px;
         }
         .welcome-punch {
             background: var(--deep);
@@ -813,11 +816,13 @@
         .tour-center-box {
             position: fixed;
             left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+            top: 16px;
+            transform: translateX(-50%);
             z-index: 160;
             width: calc(100% - 32px);
             max-width: 420px;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
             background: var(--card);
             border: 1px solid var(--blue);
             border-top: 3px solid var(--blue);
@@ -925,7 +930,7 @@
         <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
-    <!-- Optionaler Trainings-Toggle: Spannungspneumothorax-Entlastung -->
+    <!-- Optionaler Trainings-Modi (Entlastungspunktion Toggle) -->
     <div class="option-bar" id="pneumoOptionBar">
         <div class="option-text">
             <strong>Entlastungspunktion (Spannungspneumothorax)</strong>
@@ -1049,7 +1054,7 @@
     </div>
 
     <div class="version-footer">
-        No FYR <span>v1.5</span> &middot; <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour &amp; Entlastungspunktion-Toggle</span>
+        No FYR <span>v1.5</span> &middot; <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour, Wake Lock &amp; Entlastungspunktion-Toggle</span>
     </div>
 </div>
 
@@ -1062,6 +1067,9 @@
         </p>
         <p class="welcome-body">
             Keine Angst &ndash; du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
+        </p>
+        <p class="welcome-tip">
+            <strong>Display-Hinweis:</strong> Waehrend eines aktiven Einsatzes haelt die App den Bildschirm ueber Wake Lock wach, damit das Mikrofon bei laengeren Faellen nicht durch die automatische Displaysperre abgeschaltet wird (ein aktiver Android-Energiesparmodus kann dies allerdings uebersteuern).
         </p>
         <p class="welcome-tip">
             <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten &ndash; teste am besten beides im direkten Vergleich.
@@ -1248,7 +1256,7 @@ var tourSteps = [
         targetId: "briefingBtn",
         badge: "Schritt 1 von 3",
         title: "Tiefere Briefing-Informationen",
-        text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle nach xABCDE-Ebenen, Funk-Hinweise und einen Beispiel-Durchlauf.",
+        text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.",
         btnLabel: "Weiter"
     },
     {
@@ -1359,6 +1367,31 @@ var waitingForHRCount = false, expectedHR = 80;
 var mode = "idle", handoverTranscript = "", handoverRawTranscript = "";
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
+var wakeLock = null;
+
+async function requestWakeLock() {
+    try {
+        if ('wakeLock' in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', function() {
+                wakeLock = null;
+            });
+        }
+    } catch (e) {}
+}
+
+function releaseWakeLock() {
+    if (wakeLock) {
+        try { wakeLock.release(); } catch (e) {}
+        wakeLock = null;
+    }
+}
+
+document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && (mode === "active" || mode === "handover")) {
+        requestWakeLock();
+    }
+});
 
 // Reanimation, Team-Rollen, AED & RTW State
 var isReanimation = false, cprStarted = false, ventilationStarted = false;
@@ -2036,7 +2069,9 @@ function startScenario() {
         hiddenThoraxLocation = thoraxSites[Math.floor(Math.random() * thoraxSites.length)];
         hiddenThoraxSearching = false; hiddenThoraxFound = false; hiddenThoraxTreated = false;
 
-        mode = "active"; handoverTranscript = ""; handoverRawTranscript = ""; logBox.innerHTML = "";
+        mode = "active";
+        requestWakeLock();
+        handoverTranscript = ""; handoverRawTranscript = ""; logBox.innerHTML = "";
         document.getElementById('logCard').classList.remove('hidden');
         document.getElementById('rrBanner').classList.add('hidden');
         document.getElementById('handoverCard').classList.add('hidden');
@@ -2085,7 +2120,7 @@ function detectClosedLayer(clean) {
     normLetter = normLetter
         .replace(/\b(ex|ix)\b/g, " x ")
         .replace(/\bxproblem\b/g, " x problem ")
-        .replace(/\b(ah|ab|haar|art|er)\b(?=\s*(problem|versorgt|erkannt|kritisch|unauffaellig|kontrolliert|unter kontrolle|fertig|abgeschlossen|beendet|weiter))/g, " a ")
+        .replace(/\b(ah|ab|aha|eh|ae)\b(?=\s*(problem|versorgt|erkannt|kritisch|unauffaellig|kontrolliert|unter kontrolle|fertig|abgeschlossen|beendet|weiter))/g, " a ")
         .replace(/\b(a|ab|ah)problem\b/g, " a problem ")
         .replace(/\b(be|bee)\b/g, " b ")
         .replace(/\b(b|be|bee)problem\b/g, " b problem ")
@@ -2125,6 +2160,8 @@ function detectClosedLayer(clean) {
             }
         }
     }
+
+    if (/\b(?:a|ah|ab|atemweg(?:e)?)\s+(?:ist\s+|sind\s+)?(?:unter\s+kontrolle|kontrolliert|gesichert|frei|fertig|abgeschlossen|unauffaellig)\b/.test(normLetter)) return "a";
 
     if (/\bweiter\s+(mit|zu)\s+a\b/.test(normLetter)) return "x";
     if (/\bweiter\s+(mit|zu)\s+b\b/.test(normLetter)) return "a";
@@ -2736,7 +2773,9 @@ function triggerHandoverMode() {
     clearTimeout(rtwArrivalTimer);
     hiddenThoraxSearching = false;
     bodycheckRunning = false;
-    mode = "handover"; handoverTranscript = ""; handoverRawTranscript = "";
+    mode = "handover";
+    requestWakeLock();
+    handoverTranscript = ""; handoverRawTranscript = "";
     document.getElementById('handoverCard').classList.remove('hidden');
     updateLiveHandoverUi();
     statusText.textContent = "Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.";
@@ -2818,7 +2857,9 @@ function analyzeHandoverStructure(transcript) {
 
 function evaluateHandover() {
     if (mode !== "handover" && mode !== "active") return;
-    mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
+    mode = "idle";
+    releaseWakeLock();
+    clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
     document.getElementById('handoverCard').classList.add('hidden');
