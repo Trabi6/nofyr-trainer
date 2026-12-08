@@ -817,6 +817,7 @@
             position: fixed;
             left: 50%;
             top: 16px;
+            bottom: auto;
             transform: translateX(-50%);
             z-index: 160;
             width: calc(100% - 32px);
@@ -829,6 +830,10 @@
             border-radius: 12px;
             padding: 16px;
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95);
+        }
+        .tour-center-box.tour-pos-bottom {
+            top: auto;
+            bottom: 16px;
         }
         .tour-step-badge {
             display: inline-block;
@@ -1069,7 +1074,7 @@
             Keine Angst &ndash; du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
         </p>
         <p class="welcome-tip">
-            <strong>Display-Hinweis:</strong> Waehrend eines aktiven Einsatzes haelt die App den Bildschirm ueber Wake Lock wach, damit das Mikrofon bei laengeren Faellen nicht durch die automatische Displaysperre abgeschaltet wird (ein aktiver Android-Energiesparmodus kann dies allerdings uebersteuern).
+            <strong>Display-Hinweis:</strong> Waehrend eines aktiven Einsatzes haelt die App den Bildschirm ueber Wake Lock wach, damit das Mikrofon bei laengeren Faellen nicht durch die automatische Displaysperre abgeschaltet wird. Falls dein Smartphone das uebersteuert (z. B. durch Energiesparmodus), musst du das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones anpassen.
         </p>
         <p class="welcome-tip">
             <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten &ndash; teste am besten beides im direkten Vergleich.
@@ -1090,7 +1095,7 @@
 <div class="tour-center-box hidden" id="tourBox">
     <span class="tour-step-badge" id="tourStepBadge">Schritt 1 von 3</span>
     <h3 id="tourStepTitle">Tiefere Briefing-Informationen</h3>
-    <p id="tourStepText">Hier unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.</p>
+    <p id="tourStepText">Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.</p>
     <div class="tour-actions">
         <button class="secondary" type="button" onclick="finishOnboarding()">Ueberspringen</button>
         <button type="button" id="tourNextBtn" onclick="nextSpotlightStep()">Weiter</button>
@@ -1120,6 +1125,7 @@
             <h3>1. Technik &amp; Funkdisziplin</h3>
             <ul>
                 <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
+                <li><strong>Display-Timeout &amp; Wake Lock:</strong> Waehrend eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Uebersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones eingestellt werden.</li>
                 <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert &ndash; gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
                 <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
             </ul>
@@ -1254,6 +1260,7 @@ var tourStepIndex = 0;
 var tourSteps = [
     {
         targetId: "briefingBtn",
+        position: "bottom",
         badge: "Schritt 1 von 3",
         title: "Tiefere Briefing-Informationen",
         text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.",
@@ -1261,6 +1268,7 @@ var tourSteps = [
     },
     {
         targetId: "pneumoOptionBar",
+        position: "top",
         badge: "Schritt 2 von 3",
         title: "Optionale Entlastungspunktion",
         text: "Standardmaessig deaktiviert, da sie keine regulaere First-Responder-Massnahme ist. Wenn du den Schalter auf <strong>EIN</strong> stellst, mischt der Zufallsgenerator auch Spannungspneumothorax-Faelle mit Entlastungspunktion unter.",
@@ -1268,6 +1276,7 @@ var tourSteps = [
     },
     {
         targetId: "startBtn",
+        position: "top",
         badge: "Schritt 3 von 3",
         title: "Einsatzuebernahme starten",
         text: "Mit einem Tipp auf <strong>Einsatzuebernahme</strong> startet dein zufaelliger Sachverhalt inklusive Sprachsteuerung. Viel Erfolg im Einsatz!",
@@ -1288,6 +1297,10 @@ function renderSpotlightStep(idx) {
     if (!step) {
         finishOnboarding();
         return;
+    }
+    var tourBox = document.getElementById('tourBox');
+    if (tourBox) {
+        tourBox.classList.toggle('tour-pos-bottom', step.position === "bottom");
     }
     var targetEl = document.getElementById(step.targetId);
     if (targetEl) {
@@ -1319,6 +1332,8 @@ function nextSpotlightStep() {
 
 function finishOnboarding() {
     clearTourHighlights();
+    var tourBox = document.getElementById('tourBox');
+    if (tourBox) tourBox.classList.remove('tour-pos-bottom');
     document.getElementById('welcomeModal').classList.add('hidden');
     document.getElementById('tourDimmer').classList.add('hidden');
     document.getElementById('tourBox').classList.add('hidden');
