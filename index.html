@@ -457,6 +457,10 @@
             border-left: 3px solid var(--amber);
             background: rgba(245, 158, 11, 0.06);
         }
+        .debrief-block.bleed-debrief {
+            border-left: 3px solid #f87171;
+            background: rgba(239, 68, 68, 0.06);
+        }
         .debrief-block.handover-debrief {
             border-left: 3px solid #38bdf8;
             background: rgba(56, 189, 248, 0.06);
@@ -480,9 +484,23 @@
         }
         .debrief-block.summary .debrief-label { color: var(--blue); }
         .debrief-block.diagnosis .debrief-label { color: var(--amber); }
+        .debrief-block.bleed-debrief .debrief-label { color: #fca5a5; }
         .debrief-block.handover-debrief .debrief-label { color: #38bdf8; }
         .debrief-block.done .debrief-label { color: var(--green); }
         .debrief-block.missing .debrief-label { color: var(--red); }
+
+        .bleed-item {
+            background: rgba(2, 4, 8, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin-top: 6px;
+            font-size: 0.83rem;
+            line-height: 1.42;
+        }
+        .bleed-item strong { color: #f87171; }
+        .bleed-ok { color: #86efac; font-weight: 600; }
+        .bleed-warn { color: #fca5a5; font-weight: 600; }
 
         .debrief-list {
             margin: 4px 0 0 0;
@@ -1023,6 +1041,11 @@
             <div id="debriefDiagnosisText"></div>
         </div>
 
+        <div class="debrief-block bleed-debrief" id="debriefBleedBlock">
+            <span class="debrief-label">Blutungskontrolle (X) – Versorgungszeit & Lokalisation</span>
+            <div id="debriefBleedContent"></div>
+        </div>
+
         <div class="debrief-block handover-debrief">
             <span class="debrief-label">Uebergabe-Debriefing (RTW)</span>
             <div id="debriefHandoverStructure" style="margin-bottom:6px;"></div>
@@ -1063,25 +1086,25 @@
             <div class="pocket-row x-bleed">
                 <div class="pocket-key">X</div>
                 <div class="pocket-body">
-                    Hals und Extremitaeten checken. Blutungen kontrollieren.
+                    <span class="pocket-title">Xtreme Bleeding:</span> Hals und Extremitaeten checken. Blutungen kontrollieren.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">A</div>
                 <div class="pocket-body">
-                    Atemweg/Rachen checken.
+                    <span class="pocket-title">Airway:</span> Atemweg/Rachen checken.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">B</div>
                 <div class="pocket-body">
-                    Atemfrequenz, Lunge und Box checken · Pulsoxi.
+                    <span class="pocket-title">Breathing:</span> Atemfrequenz, Lunge und Box checken · Pulsoxi.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">C</div>
                 <div class="pocket-body">
-                    Radialispuls, Recapzeit.
+                    <span class="pocket-title">Circulation:</span> Radialispuls, Recapzeit.
                 </div>
             </div>
             <div class="pocket-row">
@@ -1102,7 +1125,7 @@
     </details>
 
     <div class="version-footer">
-        No FYR <span>v1.6</span> · <span>Kompakte Taschenkarte, Funkpause, Live-Erkennung & Naechster-Einsatz-Flow</span>
+        No FYR <span>v1.7</span> · <span>Buddy-Nachfrage X, Blutungs-Timer, Funkpause & Kompakte Taschenkarte</span>
     </div>
 </div>
 
@@ -1154,17 +1177,17 @@
         <div class="modal-header">
             <div style="display:flex; align-items:center; flex-wrap:wrap;">
                 <h2 id="modalTitle">No FYR – Einsatz-Briefing & Sprachbefehle</h2>
-                <span class="modal-version-tag">v1.6</span>
+                <span class="modal-version-tag">v1.7</span>
             </div>
             <button class="close-x" type="button" onclick="toggleGuide(false)">X</button>
         </div>
 
         <div class="guide-section">
-            <h3>Neu in v1.6</h3>
+            <h3>Neu in v1.7</h3>
             <ul>
+                <li><strong>Buddy-Nachfrage bei X:</strong> Wenn bei einer Blutungsmassnahme (z. B. Tourniquet oder Druckverband) die Extremitaet oder Stelle fehlt, hakt der Buddy sofort nach und ordnet deine Antwort sauber zu.</li>
+                <li><strong>Blutungs-Timer & Extremitaeten-Check (X):</strong> Misst die Versorgungszeit bei Blutungen (sowohl aus dem Sachverhalt als auch zufaellig entdeckt) und prueft passendes Mittel sowie Lokalisation/Extremitaet.</li>
                 <li><strong>Funkpause & Weiter-Funken:</strong> Sage <em>„Funkpause“</em>, um kurz laut zu sortieren oder Notizen zu machen, und <em>„Weiter funken“</em> / <em>„Funk frei“</em>, wenn du wieder kommandieren willst.</li>
-                <li><strong>Live-Erkennung & Ready-Signal:</strong> Zeigt den zuletzt erkannten Text live an und gibt nach Sprachausgaben ein kurzes Ready-Signal, damit du nicht in die Ansage hineinsprichst.</li>
-                <li><strong>Kompakte, einklappbare Taschenkarte:</strong> Schlanke Begriffe inklusive <em>Box</em> fuer den Oberkoerper; im aktiven Einsatz wird der Entlastungspunktion-Toggle automatisch ausgeblendet.</li>
             </ul>
         </div>
 
@@ -1194,7 +1217,7 @@
                 </div>
                 <div class="cs-row">
                     <strong>X – Xtreme Bleeding (Hals & Extremitaeten checken, Blutungen kontrollieren)</strong>
-                    5× <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) • Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> • Versorgung: <em>„Tourniquet“</em> (nicht am Hals), <em>„Druckverband“</em>, <em>„Wundtamponade“</em> • Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
+                    5× <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) • Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> • Versorgung mit Stelle/Extremitaet: <em>„Tourniquet am linken Oberschenkel“</em> (nicht am Hals), <em>„Druckverband am rechten Unterarm“</em>, <em>„Wundtamponade am Hals“</em> • Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>A – Airway (Atemweg/Rachen checken)</strong>
@@ -1257,6 +1280,10 @@ var liveHeardBox = document.getElementById('liveHeardBox');
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var commPaused = false;
 var lowConfidenceCount = 0;
+
+// Blutungs-Tracking (X) + Buddy-Rueckfrage auf Extremitaet/Stelle
+var activeBleeds = [];
+var pendingBleedLocationBleedId = null;
 
 function setStatusMessage(msg, colorHex) {
     if (!statusText) return;
@@ -1330,6 +1357,263 @@ function getMicErrorGuidance(errCode) {
     return isIOS
         ? ("Spracherkennung unterbrochen (" + (errCode || "unbekannt") + "). " + baseIosHint)
         : ("Spracherkennung-Hinweis (" + (errCode || "unbekannt") + ") – bitte erneut sprechen oder Befehl wiederholen.");
+}
+
+// --- Blutungs-Analyse, Buddy-Nachfrage, Extremitaeten-Check & Versorgungs-Timer ---
+function detectRegionInfo(text) {
+    var t = normalizeText(text || "");
+    var side = null;
+    if (/\blink[esrn]*\b/.test(t)) side = "links";
+    else if (/\brecht[esrn]*\b/.test(t)) side = "rechts";
+    else if (/\bbeid(?:seits|e)\b/.test(t)) side = "beidseits";
+
+    var bodyPart = null;
+    if (/\b(hals|kehle|nacken|kragen)\b/.test(t)) bodyPart = "hals";
+    else if (/\b(oberarm|schulter|achsel)\b/.test(t)) bodyPart = "arm";
+    else if (/\b(unterarm|ellbogen|handgelenk|hand)\b/.test(t)) bodyPart = "arm";
+    else if (/\b(arm|arme)\b/.test(t)) bodyPart = "arm";
+    else if (/\b(oberschenkel|leiste)\b/.test(t)) bodyPart = "bein";
+    else if (/\b(unterschenkel|knie|schienbein|wade|knochel|fuss)\b/.test(t)) bodyPart = "bein";
+    else if (/\b(bein|beine|extremitaet|extremitaeten)\b/.test(t)) bodyPart = "bein";
+
+    var labelParts = [];
+    if (side) labelParts.push(side);
+    if (/\boberarm\b/.test(t)) labelParts.push("Oberarm");
+    else if (/\bunterarm\b/.test(t)) labelParts.push("Unterarm");
+    else if (/\b(hand|handgelenk)\b/.test(t)) labelParts.push("Hand");
+    else if (/\barm\b/.test(t)) labelParts.push("Arm");
+    else if (/\boberschenkel\b/.test(t)) labelParts.push("Oberschenkel");
+    else if (/\bunterschenkel\b/.test(t)) labelParts.push("Unterschenkel");
+    else if (/\bfuss\b/.test(t)) labelParts.push("Fuß");
+    else if (/\bbein\b/.test(t)) labelParts.push("Bein");
+    else if (/\b(hals|kehle|nacken)\b/.test(t)) labelParts.push("Hals");
+
+    return {
+        side: side,
+        bodyPart: bodyPart,
+        label: labelParts.join(" ").trim() || null
+    };
+}
+
+function getPreferredToolForBodyPart(bodyPart, severityHint) {
+    if (bodyPart === "hals") return "Wundtamponade + manueller/gezielter Druck (kein Tourniquet)";
+    if (bodyPart === "arm" || bodyPart === "bein") {
+        if (severityHint === "arterial" || severityHint === "massive") {
+            return "Tourniquet (oder Wundtamponade/Druckverband)";
+        }
+        return "Druckverband, Wundtamponade oder Tourniquet";
+    }
+    return "Druckverband, Wundtamponade oder Tourniquet";
+}
+
+function initScenarioBleeds(sc, nowMs) {
+    activeBleeds = [];
+    pendingBleedLocationBleedId = null;
+    var combinedDesc = ((sc.dispatch || "") + " " + (sc.x || "")).toLowerCase();
+    var hasExplicitBleed = /\b(blut|blutet|blutung|spritzend|starke blutung|stark blutend|amputat|stumpfblutung|risswunde|schnittwunde|blutende wunde)\b/.test(combinedDesc);
+    var isNegatedOnly = /\bkein[e]?\s+(blut|blutung|wunde)\b/.test(combinedDesc) && !/\b(blutet|spritzend|starke blutung|stark blutend|amputat)\b/.test(combinedDesc);
+
+    if (hasExplicitBleed && !isNegatedOnly) {
+        var reg = detectRegionInfo(combinedDesc);
+        var isMassive = /\b(spritzend|starke blutung|stark blutend|amputat|arteriell|lebensbedrohlich)\b/.test(combinedDesc);
+        activeBleeds.push({
+            id: "scenario_bleed",
+            source: "Sachverhalt / X",
+            locationText: reg.label || "angegebene Blutungsstelle",
+            bodyPart: reg.bodyPart || (reg.label ? "extremitaet" : null),
+            side: reg.side || null,
+            severity: isMassive ? "massive" : "moderate",
+            startedAt: nowMs,
+            foundAt: nowMs,
+            treatedAt: null,
+            treatedTimeSec: null,
+            totalTimeSec: null,
+            toolUsed: null,
+            locationMatched: null,
+            locationNote: ""
+        });
+    }
+}
+
+function registerHiddenBleedFound(locationDesc, stepNum) {
+    var reg = detectRegionInfo(locationDesc);
+    var isNeck = stepNum === 1 || reg.bodyPart === "hals";
+    var nowMs = Date.now();
+    activeBleeds.push({
+        id: "hidden_bleed_" + stepNum,
+        source: "Zufaellig entdeckt (Blood-Sweep)",
+        locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremitaet"),
+        bodyPart: isNeck ? "hals" : (reg.bodyPart || (stepNum <= 3 ? "arm" : "bein")),
+        side: reg.side || null,
+        severity: "massive",
+        startedAt: startTime || nowMs,
+        foundAt: nowMs,
+        treatedAt: null,
+        treatedTimeSec: null,
+        totalTimeSec: null,
+        toolUsed: null,
+        locationMatched: null,
+        locationNote: ""
+    });
+}
+
+function findOpenBleedTarget() {
+    for (var i = 0; i < activeBleeds.length; i++) {
+        if (activeBleeds[i].treatedAt === null) return activeBleeds[i];
+    }
+    return null;
+}
+
+function findBleedById(id) {
+    for (var i = 0; i < activeBleeds.length; i++) {
+        if (activeBleeds[i].id === id) return activeBleeds[i];
+    }
+    return null;
+}
+
+function checkBleedLocationMatch(bleed, spokenReg) {
+    if (!bleed) return { ok: true, note: "" };
+    if (bleed.bodyPart === "hals") {
+        if (spokenReg.bodyPart && spokenReg.bodyPart !== "hals") {
+            return {
+                ok: false,
+                note: "Blutung am Hals genannt, aber '" + (spokenReg.label || spokenReg.bodyPart) + "' angegeben"
+            };
+        }
+        return { ok: true, note: "Hals korrekt angegeben" };
+    }
+    if (bleed.bodyPart === "arm" || bleed.bodyPart === "bein") {
+        if (!spokenReg.bodyPart) {
+            return {
+                ok: false,
+                note: "Keine Extremitaet genannt (Soll: " + bleed.locationText + ")"
+            };
+        }
+        if (spokenReg.bodyPart !== bleed.bodyPart) {
+            return {
+                ok: false,
+                note: "Falsche Extremitaet genannt ('" + (spokenReg.label || spokenReg.bodyPart) + "' statt " + bleed.locationText + ")"
+            };
+        }
+        if (bleed.side && spokenReg.side && bleed.side !== spokenReg.side) {
+            return {
+                ok: false,
+                note: "Seite abweichend ('" + (spokenReg.label + "' statt " + bleed.locationText + ")")
+            };
+        }
+        return {
+            ok: true,
+            note: (spokenReg.label || bleed.locationText) + " passend angegeben"
+        };
+    }
+    return {
+        ok: !!spokenReg.label,
+        note: spokenReg.label ? ("Stelle genannt: " + spokenReg.label) : "Stelle/Extremitaet nicht explizit genannt"
+    };
+}
+
+function handleBleedDefinitiveTreatment(actTag, cleanCmd) {
+    var target = findOpenBleedTarget();
+    var spokenReg = detectRegionInfo(cleanCmd);
+    var nowMs = Date.now();
+
+    if (!target) {
+        if (spokenReg.label || spokenReg.bodyPart) {
+            var newId = "user_bleed_" + nowMs;
+            activeBleeds.push({
+                id: newId,
+                source: "Durch dich versorgt",
+                locationText: spokenReg.label || spokenReg.bodyPart,
+                bodyPart: spokenReg.bodyPart,
+                side: spokenReg.side,
+                severity: "moderate",
+                startedAt: startTime || nowMs,
+                foundAt: startTime || nowMs,
+                treatedAt: nowMs,
+                treatedTimeSec: Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000)),
+                totalTimeSec: Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000)),
+                toolUsed: actTag,
+                locationMatched: true,
+                locationNote: "Stelle genannt: " + (spokenReg.label || spokenReg.bodyPart)
+            });
+            return { bleedId: newId, needsLocationPrompt: false };
+        }
+        return { bleedId: null, needsLocationPrompt: false };
+    }
+
+    var hasExplicitLocation = !!(spokenReg.bodyPart || spokenReg.label);
+    var locCheck = checkBleedLocationMatch(target, spokenReg);
+    target.treatedAt = nowMs;
+    target.treatedTimeSec = Math.max(0, Math.round((nowMs - (target.foundAt || startTime || nowMs)) / 1000));
+    target.totalTimeSec = Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000));
+    target.toolUsed = actTag;
+    target.locationMatched = locCheck.ok;
+    target.locationNote = locCheck.note;
+
+    if (target.id.indexOf("hidden_bleed_") === 0) {
+        hiddenBleedTreated = true;
+        addLog("Entdeckte Blutung (" + target.locationText + ") nach " + target.treatedTimeSec + "s mit " + actTag + " versorgt!", "buddy");
+    } else {
+        addLog("Blutung (" + target.locationText + ") nach " + target.treatedTimeSec + "s (ab Einsatzstart: " + target.totalTimeSec + "s) mit " + actTag + " versorgt!", "buddy");
+    }
+
+    var needsPrompt = !hasExplicitLocation && (target.bodyPart === "arm" || target.bodyPart === "bein" || target.bodyPart === "extremitaet" || !target.bodyPart);
+    if (needsPrompt) {
+        pendingBleedLocationBleedId = target.id;
+    }
+    return { bleedId: target.id, needsLocationPrompt: needsPrompt };
+}
+
+function resolvePendingBleedLocation(cleanCmd) {
+    if (!pendingBleedLocationBleedId) return false;
+    var spokenReg = detectRegionInfo(cleanCmd);
+    if (!spokenReg.bodyPart && !spokenReg.label) return false;
+
+    var b = findBleedById(pendingBleedLocationBleedId);
+    pendingBleedLocationBleedId = null;
+    if (!b) return false;
+
+    var locCheck = checkBleedLocationMatch(b, spokenReg);
+    b.locationMatched = locCheck.ok;
+    b.locationNote = locCheck.note;
+    if (spokenReg.label) {
+        recordAction((b.toolUsed || "Blutungskontrolle") + " (" + spokenReg.label + ")");
+    }
+    addLog("Buddy-Nachfrage beantwortet: " + (spokenReg.label || spokenReg.bodyPart) + " (" + locCheck.note + ").", "buddy");
+    speak("Verstanden, " + (spokenReg.label || spokenReg.bodyPart) + " ist notiert. Weiter im Schema.", "buddy");
+    return true;
+}
+
+function buildBleedDebriefHtml(elapsedSec) {
+    if (!activeBleeds.length) {
+        return "<span style='color:#94a3b8;'>Keine aktive Blutung in diesem Fall bzw. keine Blutung aufgetreten.</span>";
+    }
+    var html = "";
+    for (var i = 0; i < activeBleeds.length; i++) {
+        var b = activeBleeds[i];
+        var rec = getPreferredToolForBodyPart(b.bodyPart, b.severity);
+        html += "<div class='bleed-item'>";
+        html += "<strong>" + (i + 1) + ". " + b.locationText + "</strong> <span style='color:#94a3b8;'>(" + b.source + ")</span><br>";
+        html += "Empfohlenes Mittel: <span style='color:#e2e8f0;'>" + rec + "</span><br>";
+
+        if (b.treatedAt !== null) {
+            var sinceFound = b.treatedTimeSec !== null ? b.treatedTimeSec : 0;
+            var sinceStart = b.totalTimeSec !== null ? b.totalTimeSec : elapsedSec;
+            var timeClass = sinceFound <= 25 ? "bleed-ok" : "bleed-warn";
+            html += "Versorgt mit <strong>" + (b.toolUsed || "Massnahme") + "</strong> → ";
+            html += "<span class='" + timeClass + "'>Versorgungszeit: " + sinceFound + "s</span> (ab Einsatzstart: " + sinceStart + "s)<br>";
+            if (b.locationMatched) {
+                html += "<span class='bleed-ok'>✓ Lokalisation/Extremitaet: " + (b.locationNote || "passend") + "</span>";
+            } else {
+                html += "<span class='bleed-warn'>⚠ Lokalisation/Extremitaet: " + (b.locationNote || "nicht eindeutig genannt") + "</span>";
+            }
+        } else {
+            var openSec = Math.max(0, elapsedSec - Math.round(((b.foundAt || startTime || Date.now()) - (startTime || Date.now())) / 1000));
+            html += "<span class='bleed-warn'>✗ Nicht dauerhaft versorgt (offen seit ca. " + openSec + "s).</span>";
+        }
+        html += "</div>";
+    }
+    return html;
 }
 
 // Optionaler Toggle: Entlastungspunktion (Spannungspneumothorax) – Standard: AUS
@@ -2290,6 +2574,7 @@ function startScenario() {
         setLiveHeardText("Zuletzt gehoert: warte auf Stimme...", false);
 
         startTime = Date.now();
+        initScenarioBleeds(currentScenario, startTime);
         clearInterval(timerInterval);
         timerInterval = setInterval(updateTimer, 1000);
 
@@ -2438,6 +2723,11 @@ function processCommand(cmd, confidence) {
         setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
         setLiveHeardText("Funkpause aktiv – sag „Weiter funken“", true);
         speak("Funkpause aktiv. Sag 'Weiter funken', wenn du wieder Kommandos geben willst.", "buddy");
+        return;
+    }
+
+    if (pendingBleedLocationBleedId && resolvePendingBleedLocation(clean)) {
+        lowConfidenceCount = 0;
         return;
     }
 
@@ -2794,6 +3084,7 @@ function processCommand(cmd, confidence) {
         if (bloodSweepCount >= 5) recordAction("Blood-Sweep (x) vollstaendig");
         if (hiddenBleedActive && !hiddenBleedFound && prevCount < hiddenBleedStep && bloodSweepCount >= hiddenBleedStep) {
             hiddenBleedFound = true; schemaDone.x = false; updateSchemaPills();
+            registerHiddenBleedFound(hiddenBleedLocation, hiddenBleedStep);
             addLog("MODERATION (Schritt " + hiddenBleedStep + "): Blut an Handschuhen " + hiddenBleedLocation + "!", "alert");
             speak("Stopp! Frisches Blut an deinen Handschuhen - stark blutende Wunde " + hiddenBleedLocation + "!", "alert");
         } else if (hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
@@ -2898,21 +3189,26 @@ function processCommand(cmd, confidence) {
                 speak("Hinweis: Die Entlastungspunktion ist aktuell deaktiviert, da sie keine regulaere First-Responder-Massnahme ist.", "alert");
                 return;
             }
+            var openBleed = findOpenBleedTarget();
+            var spokenLoc = detectRegionInfo(clean);
             if (act.type === "manual_pressure") {
                 hiddenBleedManualPressure = true;
                 if (hiddenBleedFound && !hiddenBleedTreated) addLog("Sofortmassnahme: Manueller Druck auf entdeckte Blutung!", "buddy");
             }
-            if (act.type === "tourniquet" && hiddenBleedFound && hiddenBleedStep === 1 && !hiddenBleedTreated) {
+            if (act.type === "tourniquet" && ((hiddenBleedFound && hiddenBleedStep === 1) || (openBleed && openBleed.bodyPart === "hals")) && !hiddenBleedTreated) {
                 speak("Achtung, am Hals ist kein Tourniquet moeglich! Nutze Wundtamponade und direkten Druck.", "alert");
                 return;
             }
-            recordAction(act.tag);
+            recordAction(spokenLoc.label ? (act.tag + " (" + spokenLoc.label + ")") : act.tag);
             if (act.type === "decompression" && hiddenThoraxFound && hiddenThoraxType === "tension_pneumo" && !hiddenThoraxTreated) {
                 hiddenThoraxTreated = true;
                 addLog("Spannungspneumothorax durch Entlastungspunktion behoben!", "buddy");
             }
             if (act.type === "thorax" && hiddenThoraxFound && !hiddenThoraxTreated) { hiddenThoraxTreated = true; addLog("Thoraxwunde mit Chest Seal versorgt!", "buddy"); }
-            if ((act.type === "bleed" || act.type === "tourniquet") && hiddenBleedFound && !hiddenBleedTreated) { hiddenBleedTreated = true; addLog("Entdeckte Blutung versorgt!", "buddy"); }
+            var bleedRes = { bleedId: null, needsLocationPrompt: false };
+            if (act.type === "bleed" || act.type === "tourniquet") {
+                bleedRes = handleBleedDefinitiveTreatment(act.tag, clean);
+            }
             if (act.type === "advanced_airway") {
                 advancedAirwayPlaced = true;
                 if (airwayBlocked) { airwayBlocked = false; addLog("Atemwegsverlegung durch supraglottische Atemwegshilfe behoben!", "buddy"); }
@@ -2926,6 +3222,9 @@ function processCommand(cmd, confidence) {
                 }
             }
             matchedActionReply = act.reply;
+            if (bleedRes.needsLocationPrompt) {
+                matchedActionReply += " An welcher Extremitaet oder Stelle genau?";
+            }
             break;
         }
     }
@@ -3099,6 +3398,7 @@ function evaluateHandover() {
     if (mode !== "handover" && mode !== "active") return;
     mode = "idle";
     commPaused = false;
+    pendingBleedLocationBleedId = null;
     syncOptionBarVisibility();
     setLiveHeardText("", false);
     releaseWakeLock();
@@ -3136,14 +3436,19 @@ function evaluateHandover() {
     } else if (!interventionDone) {
         criticalIssues.push("Kritische Basismassnahme (" + currentScenario.criticalAction[0].toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
     }
+    for (var abIdx = 0; abIdx < activeBleeds.length; abIdx++) {
+        var ab = activeBleeds[abIdx];
+        if (ab.treatedAt === null) {
+            criticalIssues.push("Blutung (" + ab.locationText + ") wurde nicht dauerhaft versorgt!");
+        } else if (ab.locationMatched === false && ab.locationNote) {
+            criticalIssues.push("X-Lokalisation pruefen: " + ab.locationNote + ".");
+        }
+    }
     if (currentScenario.befast && !befastChecked) {
         criticalIssues.push("BEFAST-Schema wurde unter D nicht geprueft!");
     }
     if (currentScenario.befast && !onsetChecked) {
         criticalIssues.push("Symptombeginn (Last Seen Well) fuer das Lyse-Zeitfenster nicht erfragt!");
-    }
-    if (hiddenBleedFound && !hiddenBleedTreated) {
-        criticalIssues.push("Entdeckte versteckte Blutung (" + hiddenBleedLocation + ") wurde nicht dauerhaft versorgt!");
     }
     if (hiddenThoraxFound && !hiddenThoraxTreated) {
         criticalIssues.push(hiddenThoraxType === "open_wound"
@@ -3173,6 +3478,7 @@ function evaluateHandover() {
         "<strong>" + currentScenario.title + ":</strong> " + cleanDispatch;
 
     document.getElementById('debriefDiagnosisText').textContent = currentScenario.debriefing;
+    document.getElementById('debriefBleedContent').innerHTML = buildBleedDebriefHtml(elapsed);
 
     var hoStructEl = document.getElementById('debriefHandoverStructure');
     var hoTransEl = document.getElementById('debriefHandoverTranscript');
