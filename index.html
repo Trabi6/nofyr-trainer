@@ -683,7 +683,12 @@ function toggleGuide(show) {
     var seen = false;
     try { seen = localStorage.getItem('fyr_onboarding_seen') === '1'; } catch (e) { seen = false; }
     if (!seen) {
-        document.getElementById('welcomeModal').classList.remove('hidden');
+        function checkFirstStartOnboarding() {
+    var modal = document.getElementById("onboardingModal");
+    if (!modal) return;
+    // restliche Logik nur ausfuehren, wenn modal existiert
+    modal.classList.remove("hidden");
+}
     }
 })();
 
