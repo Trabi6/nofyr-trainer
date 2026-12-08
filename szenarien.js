@@ -413,3 +413,28 @@ var SCENARIOS = [
         debriefing: "Verdachtsdiagnose: Polytrauma nach Sturz aus 4m Hoehe mit Thoraxtrauma links, Beckenfraktur und rechter Oberschenkelfraktur im haemorrhagischen Schock. Hochdosierte Sauerstoffgabe (15 L/min), konsequenter Waermeerhalt mit Rettungsdecke, HWS-/Ganzkoerperimmobilisation und sofortige Notarztnachforderung sind entscheidend."
     }
 ];
+{
+    id: "halsblutung_packing",
+    title: "Starke Halsblutung (Wundpacking & Kompression)",
+    dispatch: "Einsatzmeldung: Starke blutende Schnitt- bzw. Stichverletzung am seitlichen Hals nach Sturz gegen eine Glaskante im Keller. Patient ist wach, hat starke Angst und drueckt sich selbst mit einer Hand an den Hals.",
+    x: "Deutliche, pulsierende bzw. schwallartige Blutung am linken seitlichen Hals knapp unterhalb des Kragens; Kleidung bereits stark blutgetraenkt. Kein Tourniquet am Hals anwendbar.",
+    a: "Atemwege aktuell noch frei, Patient spricht stoßweise vor Aufregung; bei zunehmender Schwellung oder Blutansammlung im Rachen droht rasch eine Atemwegsverlegung.",
+    a_problem: false,
+    b: "Spontanatmung vorhanden, Atemfrequenz ca. 24/min, seitengleicher Thoraxhub; Auskultation unauffaellig, Pulsoximeter zeigt 96 % SpO2.",
+    b_worse: "Atemfrequenz steigt auf 30/min an, flache Atmung durch Schmerz und Stress; SpO2 faellt ohne Sauerstoff auf 91 %.",
+    c: "Radialispuls tastbar, beschleunigt bei ca. 118/min und etwas schwach; Blutdruck ca. 108/70 mmHg, Recap-Zeit bei ca. 3 Sekunden.",
+    c_worse: "Puls steigt auf 132/min, wird deutlich schwächer; Blutdruck faellt auf 88/54 mmHg, Haut blass und kuehl.",
+    d: "Wach und ansprechbar (orientiert), Pupillen beidseits isokor und lichtreagibel, Blutzucker 112 mg/dl; kein Schlaganfall-Verdacht.",
+    e: "Abgesehen von der tiefen Halswunde links und leichter Auskuehlung im Keller keine weiteren offensichtlichen Traumata; keine bekannten Allergien oder Blutgerinnungshemmer, letzte Mahlzeit vor ca. 3 Stunden.",
+    responsive: "Patient antwortet auf Ansprache, wirkt panisch und haelt die Hand an den linken Hals.",
+    rr: 24,
+    rr_worse: 30,
+    breathSoundType: "normal",
+    recap: "Recap-Zeit liegt bei ca. 3 Sekunden.",
+    recap_worse: "Recap-Zeit verzoegert auf ca. 4 Sekunden.",
+    pupil_reaction: "Pupillen beidseits mittelweit, isokor und prompt lichtreagibel.",
+    bz: "112 mg/dl",
+    criticalAction: ["wundpacking", "tamponade", "wundtamponade", "manueller druck", "manuelle kompression", "kompression"],
+    handoverKeywords: ["halsblutung", "wundpacking", "kompression", "blutdruck", "puls", "sauerstoff"],
+    debriefing: "Bei massiven Blutungen am Hals ist kein Tourniquet moeglich. Nach sofortigem manuellen Druck ('Hands on Red') erfolgt gezieltes Wundpacking direkt an der Blutungsquelle und anschliessend eine konsequente, mehrminuetige Kompression (ggf. Druckverband ohne Abwuerung der Gegenseite/Atemwege) sowie engmaschige Kreislauf- und Atemwegskontrolle bis zur RTW-Uebergabe."
+}
