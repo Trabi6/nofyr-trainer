@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FYR – xABCDE Tactical Trainer</title>
+    <title>No FYR – xABCDE Tactical Trainer</title>
     <link id="appFavicon" rel="icon" type="image/png" href="reaper.png">
     <link id="appTouchIcon" rel="apple-touch-icon" href="reaper.png">
     <link id="appManifest" rel="manifest">
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="FYR">
+    <meta name="apple-mobile-web-app-title" content="No FYR">
     <style>
         :root {
             --bg: #05070b;
@@ -57,7 +57,7 @@
             font-size: 1.4rem;
             margin: 0;
             color: var(--text);
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             font-weight: 800;
             line-height: 1.05;
         }
@@ -252,25 +252,72 @@
             flex-shrink: 0;
         }
 
+        /* Optionale Trainings-Modi (Entlastungspunktion Toggle) */
+        .option-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+            margin-bottom: 10px;
+        }
+        .option-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .option-text strong {
+            font-size: 0.82rem;
+            color: var(--text);
+            letter-spacing: 0.2px;
+        }
+        .option-text span {
+            font-size: 0.72rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+        .toggle-pill {
+            flex-shrink: 0;
+            background: #111827;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            box-shadow: none;
+            min-width: 72px;
+            text-align: center;
+        }
+        .toggle-pill.active {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--amber);
+            color: var(--amber);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
+        }
+
         /* Live-Uebergabe Card */
         .handover-card {
             background: var(--card);
-            border: 1px solid rgba(245, 158, 11, 0.65);
-            border-left: 4px solid var(--amber);
+            border: 1px solid rgba(96, 165, 250, 0.55);
+            border-top: 3px solid var(--blue);
             border-radius: 10px;
-            padding: 14px;
+            padding: 13px;
             margin-bottom: 10px;
-            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.14);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
         }
-        .handover-header {
+        .handover-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
         }
-        .handover-header strong {
-            color: var(--amber);
-            font-size: 0.98rem;
+        .handover-head strong {
+            color: var(--blue);
+            font-size: 0.96rem;
             letter-spacing: 0.6px;
             text-transform: uppercase;
         }
@@ -278,31 +325,33 @@
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
         .ho-tag {
             background: var(--deep);
             border: 1px solid var(--border);
-            color: #cbd5e1;
-            font-size: 0.74rem;
+            color: #94a3b8;
+            font-size: 0.75rem;
             padding: 3px 7px;
             border-radius: 5px;
+        }
+        .ho-tag.hit {
+            border-color: var(--green);
+            color: var(--green);
+            background: rgba(34, 197, 94, 0.12);
         }
         .handover-live-box {
             background: var(--deep);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 10px;
-            min-height: 76px;
-            max-height: 150px;
+            min-height: 68px;
+            max-height: 130px;
             overflow-y: auto;
             font-size: 0.88rem;
             line-height: 1.45;
             color: #e2e8f0;
             margin-bottom: 10px;
-        }
-        .handover-live-placeholder {
-            color: var(--muted);
             font-style: italic;
         }
 
@@ -385,13 +434,13 @@
             border-left: 3px solid var(--amber);
             background: rgba(245, 158, 11, 0.06);
         }
+        .debrief-block.handover-debrief {
+            border-left: 3px solid #38bdf8;
+            background: rgba(56, 189, 248, 0.06);
+        }
         .debrief-block.done {
             border-left: 3px solid var(--green);
             background: rgba(34, 197, 94, 0.06);
-        }
-        .debrief-block.handover-review {
-            border-left: 3px solid #38bdf8;
-            background: rgba(56, 189, 248, 0.06);
         }
         .debrief-block.missing {
             border-left: 3px solid var(--red);
@@ -404,32 +453,14 @@
             font-weight: 800;
             letter-spacing: 0.9px;
             text-transform: uppercase;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .debrief-block.summary .debrief-label { color: var(--blue); }
         .debrief-block.diagnosis .debrief-label { color: var(--amber); }
+        .debrief-block.handover-debrief .debrief-label { color: #38bdf8; }
         .debrief-block.done .debrief-label { color: var(--green); }
-        .debrief-block.handover-review .debrief-label { color: #38bdf8; }
         .debrief-block.missing .debrief-label { color: var(--red); }
 
-        .transcript-quote {
-            background: rgba(2, 4, 8, 0.85);
-            border: 1px solid #1e293b;
-            border-radius: 6px;
-            padding: 8px 10px;
-            font-style: italic;
-            color: #e2e8f0;
-            margin-bottom: 8px;
-            font-size: 0.84rem;
-        }
-        .ho-sublabel {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #94a3b8;
-            margin: 6px 0 4px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
         .debrief-list {
             margin: 4px 0 0 0;
             padding-left: 18px;
@@ -443,7 +474,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
-            margin-top: 4px;
+            margin-top: 6px;
         }
         .chip-done {
             background: rgba(34, 197, 94, 0.14);
@@ -460,6 +491,16 @@
             font-size: 0.78rem;
             padding: 2px 7px;
             border-radius: 4px;
+        }
+        .ho-transcript-quote {
+            background: rgba(2, 4, 8, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin: 6px 0;
+            font-size: 0.83rem;
+            color: #e2e8f0;
+            font-style: italic;
         }
 
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -487,19 +528,94 @@
             box-shadow: none;
             color: #020408;
         }
-        .commands-hint { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
-        .commands-hint strong { color: #cbd5e1; }
-        .badge {
-            display: inline-block;
-            background: #111827;
+
+        /* Kompakte xABCDE Taschenkarte (Self-Coaching) */
+        .pocket-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pocket-card-head strong {
+            font-size: 0.78rem;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+        .pocket-card-head span {
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+        .pocket-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .pocket-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: var(--deep);
             border: 1px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin: 2px;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 0.78rem;
+            line-height: 1.38;
+        }
+        .pocket-key {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            color: var(--blue);
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+        .pocket-row.x-bleed .pocket-key {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+        }
+        .pocket-body {
             color: #cbd5e1;
+            flex: 1;
+        }
+        .pocket-title {
+            font-weight: 700;
+            color: var(--text);
+            margin-right: 4px;
+        }
+        .pocket-subschema {
+            display: block;
+            margin-top: 3px;
+            padding-top: 3px;
+            border-top: 1px dashed #1e293b;
+            font-size: 0.73rem;
+            color: #93c5fd;
+        }
+        .pocket-subschema strong {
+            color: var(--amber);
+            letter-spacing: 0.4px;
         }
 
-        /* Briefing Modal & Cheat-Sheet */
+        .version-footer {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--muted);
+            padding: 4px 0 12px 0;
+            letter-spacing: 0.4px;
+        }
+        .version-footer span { color: #94a3b8; }
+
+        /* Briefing Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -517,7 +633,7 @@
             border-top: 2px solid var(--tbl);
             border-radius: 12px;
             width: 100%;
-            max-width: 580px;
+            max-width: 560px;
             max-height: 88vh;
             overflow-y: auto;
             padding: 18px;
@@ -537,6 +653,16 @@
             color: var(--blue);
             letter-spacing: 0.6px;
         }
+        .modal-version-tag {
+            font-size: 0.74rem;
+            font-family: monospace;
+            color: var(--muted);
+            background: var(--deep);
+            border: 1px solid var(--border);
+            padding: 2px 7px;
+            border-radius: 5px;
+            margin-left: 8px;
+        }
         .close-x {
             background: #111827;
             border: 1px solid var(--border);
@@ -547,7 +673,7 @@
         }
         .guide-section {
             margin-bottom: 14px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             line-height: 1.5;
             color: #cbd5e1;
         }
@@ -561,67 +687,173 @@
             padding-left: 18px;
         }
         .guide-section li {
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
-        .cheat-accordion {
+        .cheatsheet-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .cs-row {
             background: var(--deep);
             border: 1px solid var(--border);
-            border-radius: 7px;
-            margin-bottom: 6px;
-            overflow: hidden;
-        }
-        .cheat-accordion summary {
-            padding: 8px 10px;
-            font-weight: 700;
-            font-size: 0.84rem;
-            color: var(--blue);
-            cursor: pointer;
-            user-select: none;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .cheat-accordion summary::-webkit-details-marker { display: none; }
-        .cheat-accordion summary::after {
-            content: "+";
-            font-family: monospace;
-            font-size: 1rem;
-            color: var(--muted);
-        }
-        .cheat-accordion[open] summary::after { content: "–"; }
-        .cheat-accordion[open] summary {
-            border-bottom: 1px solid var(--border);
-            background: rgba(37, 99, 235, 0.08);
-        }
-        .cheat-body {
-            padding: 8px 10px;
+            border-left: 3px solid var(--blue);
+            border-radius: 6px;
+            padding: 7px 9px;
             font-size: 0.81rem;
-            line-height: 1.55;
-            color: #cbd5e1;
+            line-height: 1.45;
         }
-        .cheat-body strong { color: #f8fafc; }
-        .cmd-code {
-            display: inline-block;
-            background: #111827;
-            border: 1px solid #263244;
-            color: #93c5fd;
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 0.77rem;
-            margin: 1px 0;
+        .cs-row strong {
+            color: var(--blue);
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.82rem;
         }
         .example-flow {
             background: var(--deep);
             border-left: 3px solid var(--green);
             padding: 10px 12px;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             color: #94a3b8;
             line-height: 1.55;
         }
         .example-flow strong { color: var(--green); }
+
+        /* Erststart-Willkommensfenster & 3-Schritte-Spotlight-Tour */
+        .welcome-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 4, 8, 0.88);
+            backdrop-filter: blur(5px);
+            z-index: 150;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .welcome-card {
+            background: var(--card);
+            border: 1px solid rgba(96, 165, 250, 0.55);
+            border-top: 3px solid var(--blue);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px 18px;
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.92);
+            text-align: left;
+        }
+        .welcome-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 10px 0;
+            letter-spacing: 0.4px;
+        }
+        .welcome-body {
+            font-size: 0.91rem;
+            line-height: 1.55;
+            color: #cbd5e1;
+            margin: 0 0 12px 0;
+        }
+        .welcome-tip {
+            font-size: 0.83rem;
+            line-height: 1.45;
+            color: #93c5fd;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            border-radius: 7px;
+            padding: 8px 10px;
+            margin: 0 0 14px 0;
+        }
+        .welcome-punch {
+            background: var(--deep);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--blue);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .welcome-punch .nofyr-brand {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .welcome-punch .nofyr-brand span {
+            color: var(--blue);
+        }
+        .welcome-punch .nofyr-sub {
+            font-size: 0.84rem;
+            color: #93c5fd;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .welcome-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .tour-dimmer {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 4, 8, 0.78);
+            z-index: 130;
+        }
+        .tour-spotlight {
+            position: relative !important;
+            z-index: 145 !important;
+            box-shadow: 0 0 0 3px var(--blue), 0 0 26px rgba(96, 165, 250, 0.95) !important;
+            border-color: var(--blue) !important;
+            transition: box-shadow 0.25s ease;
+        }
+        .tour-center-box {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 160;
+            width: calc(100% - 32px);
+            max-width: 420px;
+            background: var(--card);
+            border: 1px solid var(--blue);
+            border-top: 3px solid var(--blue);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.95);
+        }
+        .tour-step-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--blue);
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .tour-center-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .tour-center-box p {
+            margin: 0 0 14px 0;
+            font-size: 0.87rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+        .tour-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
         .hidden { display: none !important; }
     </style>
     <script>
@@ -640,11 +872,11 @@
 <div class="container">
     <header>
         <div class="brand">
-            <h1>F<span>Y</span>R</h1>
+            <h1>No F<span>Y</span>R</h1>
             <div class="subtitle">xABCDE Tactical Trainer</div>
         </div>
         <div class="header-right">
-            <button class="help-btn" type="button" onclick="toggleGuide(true)">? Briefing & Befehle</button>
+            <button class="help-btn" id="briefingBtn" type="button" onclick="toggleGuide(true)">? Briefing</button>
             <div class="timer" id="timer">00:00</div>
         </div>
     </header>
@@ -676,10 +908,10 @@
             <div class="pill" id="pill-e">E</div>
         </div>
         <div class="hero-box" id="heroBox">
-            <img src="reaper.png" alt="FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
+            <img src="reaper.png" alt="No FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
             <div class="hero-caption">
                 <span>Kein aktiver Einsatz</span>
-                <strong>NOT TODAY, REAPER</strong>
+                <strong>NO FEAR &middot; FUCK YOU REAPER</strong>
             </div>
         </div>
         <div class="dispatch-box hidden" id="dispatchBox">
@@ -693,23 +925,30 @@
         <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
-    <!-- Live-Uebergabe-Box -->
+    <!-- Optionaler Trainings-Toggle: Spannungspneumothorax-Entlastung -->
+    <div class="option-bar" id="pneumoOptionBar">
+        <div class="option-text">
+            <strong>Entlastungspunktion (Spannungspneumothorax)</strong>
+            <span>Keine First-Responder-Standardmassnahme – nur zuschalten, wenn du diese Faelle trainieren willst.</span>
+        </div>
+        <button class="toggle-pill" id="pneumoToggleBtn" type="button" onclick="toggleTensionPneumo()">AUS</button>
+    </div>
+
+    <!-- Live-Uebergabe Card -->
     <div class="handover-card hidden" id="handoverCard">
-        <div class="handover-header">
-            <strong>RTW-Uebergabe laeuft</strong>
-            <span style="font-size:0.75rem; color:#94a3b8;">Sprich jetzt deine Uebergabe</span>
+        <div class="handover-head">
+            <strong>Live-Uebergabe an den RTW</strong>
+            <span style="font-size:0.75rem; color:var(--muted);">Sprich jetzt ins Mikrofon</span>
         </div>
-        <div class="handover-guide">
-            <span class="ho-tag">1. Einsatzgrund / Verdacht</span>
-            <span class="ho-tag">2. xABCDE-Befunde</span>
-            <span class="ho-tag">3. Vitalwerte</span>
-            <span class="ho-tag">4. Massnahmen</span>
-            <span class="ho-tag">5. SAMPLER / Ereignis</span>
+        <div class="handover-guide" id="handoverGuideTags">
+            <span class="ho-tag" id="hoTag-diag">1. Verdacht / Einsatzgrund</span>
+            <span class="ho-tag" id="hoTag-abcde">2. xABCDE-Befunde</span>
+            <span class="ho-tag" id="hoTag-vitals">3. Vitalwerte</span>
+            <span class="ho-tag" id="hoTag-actions">4. Massnahmen</span>
+            <span class="ho-tag" id="hoTag-sampler">5. SAMPLER / Vorerkrankung</span>
         </div>
-        <div class="handover-live-box" id="handoverLiveText">
-            <span class="handover-live-placeholder">Warte auf deine Spracheingabe... (Beende mit „Uebergabe fertig“ oder dem Button unten)</span>
-        </div>
-        <button class="success" type="button" style="width: 100%;" onclick="evaluateHandover()">Uebergabe abschliessen & auswerten</button>
+        <div class="handover-live-box" id="handoverLiveText">Warte auf deine gesprochene Uebergabe...</div>
+        <button class="success" type="button" style="width:100%;" onclick="evaluateHandover()">Uebergabe auswerten</button>
     </div>
 
     <!-- Strukturiertes Debriefing -->
@@ -728,8 +967,15 @@
         </div>
 
         <div class="debrief-block diagnosis">
-            <span class="debrief-label">Verdachtsdiagnose & Leitlinie</span>
+            <span class="debrief-label">Verdachtsdiagnose &amp; Leitlinie</span>
             <div id="debriefDiagnosisText"></div>
+        </div>
+
+        <div class="debrief-block handover-debrief">
+            <span class="debrief-label">Uebergabe-Debriefing (RTW)</span>
+            <div id="debriefHandoverStructure" style="margin-bottom:6px;"></div>
+            <div class="ho-transcript-quote" id="debriefHandoverTranscript"></div>
+            <div class="debrief-chips" id="debriefHandoverKeywords"></div>
         </div>
 
         <div class="debrief-block done">
@@ -737,20 +983,8 @@
             <div class="debrief-chips" id="debriefDoneList"></div>
         </div>
 
-        <!-- Gesondertes Uebergabe-Debriefing -->
-        <div class="debrief-block handover-review" id="debriefHandoverBlock">
-            <span class="debrief-label">Gesondertes Uebergabe-Debriefing (RTW)</span>
-            <div class="transcript-quote" id="debriefHandoverTranscript"></div>
-            <div class="ho-sublabel">Struktur-Check der Uebergabe:</div>
-            <div class="debrief-chips" id="debriefHandoverStructure" style="margin-bottom:8px;"></div>
-            <div class="ho-sublabel">Erkannte Schluesselbegriffe:</div>
-            <div class="debrief-chips" id="debriefHandoverHits" style="margin-bottom:8px;"></div>
-            <div class="ho-sublabel">Fehlende Schluesselbegriffe:</div>
-            <div class="debrief-chips" id="debriefHandoverMisses"></div>
-        </div>
-
         <div class="debrief-block missing" id="debriefMissingBlock">
-            <span class="debrief-label">Fehlende Massnahmen & Hinweise</span>
+            <span class="debrief-label">Fehlende Massnahmen &amp; Hinweise</span>
             <ul class="debrief-list" id="debriefMissingList"></ul>
         </div>
     </div>
@@ -766,139 +1000,179 @@
         </div>
     </div>
 
+    <!-- Kompakte xABCDE Taschenkarte -->
     <div class="card">
-        <div class="commands-hint">
-            <strong>Schnelluebersicht (alle Details unter „? Briefing & Befehle“):</strong><br>
-            <span class="badge">Patient ansprechen</span>
-            <span class="badge">Kein Blut, keine Wunde (1-5)</span>
-            <span class="badge">Kein X/A/B/C/D/E Problem | [X-E] Problem unter Kontrolle</span><br>
-            <span class="badge">Oberkoerper/Ruecken checken</span>
-            <span class="badge">Atemfrequenz / Pulsoxi / Lunge abhoeren</span>
-            <span class="badge">Radialispuls / Puls auszaehlen / RR / Recap</span>
-            <span class="badge">BZ / Pupillen / BEFAST / Symptombeginn</span>
-            <span class="badge">SAMPLER / Bodycheck (Kopf bis Fuss)</span>
-            <span class="badge">Herzdruckmassage / Buddy uebernimmt / Hol einen AED</span>
-            <span class="badge">Uebergabe an den RTW → Uebergabe fertig</span>
+        <div class="pocket-card-head">
+            <strong>xABCDE Taschenkarte</strong>
+            <span>Sprachbefehle &rarr; ? Briefing</span>
+        </div>
+        <div class="pocket-grid">
+            <div class="pocket-row x-bleed">
+                <div class="pocket-key">X</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Xtreme Bleeding:</span> 5&times; Blutcheck (Hals, Arme, Beine) &rarr; Hands on Red &rarr; Tourniquet, Druckverband, Tamponade
+                </div>
+            </div>
+            <div class="pocket-row">
+                <div class="pocket-key">A</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Airway:</span> Atemweg/Rachen &rarr; Esmarch, Absaugen, Guedel/Wendl, Larynxtubus/i-gel, Seitenlage (CPR / AED)
+                </div>
+            </div>
+            <div class="pocket-row">
+                <div class="pocket-key">B</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Breathing:</span> Thorax/Ruecken/Leiste, Atemfrequenz, Auskultation, SpO2 &rarr; O2, Chest Seal, Oberkoerper hoch
+                </div>
+            </div>
+            <div class="pocket-row">
+                <div class="pocket-key">C</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Circulation:</span> Radialispuls, Pulsfrequenz, Blutdruck, Rekap-Zeit &rarr; Schocklage / Kreislaufstabilisierung
+                </div>
+            </div>
+            <div class="pocket-row">
+                <div class="pocket-key">D</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Disability:</span> Bewusstsein, Pupillen, BZ
+                    <span class="pocket-subschema"><strong>BEFAST:</strong> Balance &middot; Eyes &middot; Face &middot; Arms &middot; Speech &middot; Time</span>
+                </div>
+            </div>
+            <div class="pocket-row">
+                <div class="pocket-key">E</div>
+                <div class="pocket-body">
+                    <span class="pocket-title">Exposure:</span> Bodycheck (Kopf–Fuss), Waermeerhalt
+                    <span class="pocket-subschema"><strong>SAMPLER:</strong> Symptoms &middot; Allergies &middot; Medication &middot; Past medical history &middot; Last oral intake &middot; Events &middot; Risk factors</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="version-footer">
+        No FYR <span>v1.5</span> &middot; <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour &amp; Entlastungspunktion-Toggle</span>
+    </div>
+</div>
+
+<!-- Erststart-Willkommensfenster (Variante 3) -->
+<div class="welcome-backdrop hidden" id="welcomeModal">
+    <div class="welcome-card">
+        <h2 class="welcome-title">Herzlich willkommen, First Responder!</h2>
+        <p class="welcome-body">
+            Ich bin dein Moderator und Buddy fuer das xABCDE-Training. Behandle mich wie einen echten Partner an deiner Seite: Sprich deine Untersuchungen und Massnahmen einfach aus &ndash; ich gebe dir die Rueckmeldungen zur Lage, bestaetige deine Schritte und unterstuetze dich bis zur RTW-Uebergabe.
+        </p>
+        <p class="welcome-body">
+            Keine Angst &ndash; du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
+        </p>
+        <p class="welcome-tip">
+            <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten &ndash; teste am besten beides im direkten Vergleich.
+        </p>
+        <div class="welcome-punch">
+            <span class="nofyr-brand">No F<span>Y</span>R</span>
+            <span class="nofyr-sub">In diesem Sinne: No, Fuck You Reaper!</span>
+        </div>
+        <div class="welcome-actions">
+            <button type="button" style="flex:1;" onclick="startSpotlightTour()">Kurzen Rundgang starten</button>
+            <button class="secondary" type="button" onclick="finishOnboarding()">Direkt loslegen</button>
         </div>
     </div>
 </div>
 
-<!-- Briefing & Cheat-Sheet Modal -->
+<!-- 3-Schritte-Spotlight-Tour -->
+<div class="tour-dimmer hidden" id="tourDimmer"></div>
+<div class="tour-center-box hidden" id="tourBox">
+    <span class="tour-step-badge" id="tourStepBadge">Schritt 1 von 3</span>
+    <h3 id="tourStepTitle">Tiefere Briefing-Informationen</h3>
+    <p id="tourStepText">Hier unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.</p>
+    <div class="tour-actions">
+        <button class="secondary" type="button" onclick="finishOnboarding()">Ueberspringen</button>
+        <button type="button" id="tourNextBtn" onclick="nextSpotlightStep()">Weiter</button>
+    </div>
+</div>
+
+<!-- Briefing Modal -->
 <div class="modal-backdrop hidden" id="guideModal" onclick="if(event.target === this) toggleGuide(false)">
     <div class="modal-card">
         <div class="modal-header">
-            <h2>FYR – Briefing & Sprachbefehl-Cheat-Sheet</h2>
+            <div style="display:flex; align-items:center; flex-wrap:wrap;">
+                <h2 id="modalTitle">No FYR – Einsatz-Briefing &amp; Sprachbefehle</h2>
+                <span class="modal-version-tag">v1.5</span>
+            </div>
             <button class="close-x" type="button" onclick="toggleGuide(false)">X</button>
         </div>
 
         <div class="guide-section">
-            <h3>1. Technik & Funkdisziplin</h3>
+            <h3>Design- &amp; Funktions-Aenderungen (v1.5)</h3>
             <ul>
-                <li><strong>Browser:</strong> Nutze <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube den Mikrofonzugriff.</li>
-                <li><strong>Funkdisziplin:</strong> Warte kurz, bis Lage bzw. Buddy fertig ausgesprochen haben – waehrend der Sprachausgabe ist das Mikrofon stummgeschaltet.</li>
+                <li><strong>Erststart-Willkommen &amp; Spotlight-Tour:</strong> Persoenliches Willkommensfenster im <strong>No F<span style="color:var(--blue);">Y</span>R</strong>-Stil mit anschliessendem 3-Schritte-Rundgang zu <em>? Briefing</em>, <em>Entlastungspunktion</em> und <em>Einsatzuebernahme</em>.</li>
+                <li><strong>Optionaler Entlastungspunktion-Toggle:</strong> Direkt auf dem Hauptbildschirm schaltbar (standardmaessig <strong>AUS</strong>). Nur wenn aktiviert, waehlt der Zufallsgenerator Sachverhalte mit Spannungspneumothorax-Entlastung aus.</li>
             </ul>
         </div>
 
         <div class="guide-section">
-            <h3>2. Vollstaendiges Sprachbefehl-Cheat-Sheet (xABCDE)</h3>
+            <h3>1. Technik &amp; Funkdisziplin</h3>
+            <ul>
+                <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
+                <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert &ndash; gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
+                <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
+            </ul>
+        </div>
 
-            <details class="cheat-accordion" open>
-                <summary>Erstkontakt & Allgemeines</summary>
-                <div class="cheat-body">
-                    <strong>Bewusstsein:</strong> <span class="cmd-code">Patient ansprechen</span> <span class="cmd-code">Hallo / Hoeren Sie mich?</span> <span class="cmd-code">Schmerzreiz</span><br>
-                    <strong>Nachforderung & Schutz:</strong> <span class="cmd-code">Notarzt nachfordern</span> <span class="cmd-code">NEF</span> <span class="cmd-code">Waermeerhalt / Rettungsdecke</span>
+        <div class="guide-section">
+            <h3>2. Cheat-Sheet aller Sprachbefehle nach Ebenen</h3>
+            <div class="cheatsheet-grid">
+                <div class="cs-row">
+                    <strong>Erstkontakt &amp; Allgemeines</strong>
+                    <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> &bull; <em>„Notarzt nachfordern / NEF“</em> &bull; <em>„Waermeerhalt / Rettungsdecke“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene x – Exsanguination (Kritische Blutung)</summary>
-                <div class="cheat-body">
-                    <strong>Blood-Sweep (5× Hals, Arme, Beine):</strong> <span class="cmd-code">Kein Blut, keine Wunde</span> <span class="cmd-code">Haende sauber</span><br>
-                    <strong>Sofortmassnahme:</strong> <span class="cmd-code">Hands on Red</span> <span class="cmd-code">Manueller Druck</span> <span class="cmd-code">Wunde abdruecken</span><br>
-                    <strong>Blutstillung:</strong> <span class="cmd-code">Tourniquet</span> (nicht am Hals) <span class="cmd-code">Druckverband</span> <span class="cmd-code">Wundtamponade</span><br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein X-Problem</span> <span class="cmd-code">X-Problem unter Kontrolle / versorgt</span> <span class="cmd-code">Weiter mit A</span>
+                <div class="cs-row">
+                    <strong>X – Xtreme Bleeding (Kritische Blutung)</strong>
+                    5&times; <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) &bull; Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> &bull; Versorgung: <em>„Tourniquet“</em> (nicht am Hals), <em>„Druckverband“</em>, <em>„Wundtamponade“</em> &bull; Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene A – Airway (Atemweg)</summary>
-                <div class="cheat-body">
-                    <strong>Inspektion:</strong> <span class="cmd-code">Mundraum checken</span> <span class="cmd-code">Rachen checken</span> <span class="cmd-code">Atemweg checken</span><br>
-                    <strong>Sicherung:</strong> <span class="cmd-code">Esmarch-Handgriff</span> <span class="cmd-code">Absaugen</span> <span class="cmd-code">Guedel-Tubus</span> <span class="cmd-code">Wendl-Tubus</span> <span class="cmd-code">Stabile Seitenlage</span> <span class="cmd-code">Larynxtubus</span> <span class="cmd-code">i-gel</span><br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein A-Problem</span> <span class="cmd-code">A-Problem unter Kontrolle / gesichert</span> <span class="cmd-code">Weiter mit B</span>
+                <div class="cs-row">
+                    <strong>A – Airway (Atemweg)</strong>
+                    <em>„Mundraum / Rachen / Atemweg checken“</em> &bull; Sicherung: <em>„Esmarch-Handgriff“</em>, <em>„Absaugen“</em>, <em>„Guedel-Tubus“</em>, <em>„Wendl-Tubus“</em>, <em>„Larynxtubus“</em>, <em>„i-gel“</em>, <em>„Stabile Seitenlage“</em> &bull; Abschluss: <em>„Kein A-Problem“</em> / <em>„A-Problem gesichert“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene B – Breathing (Atmung)</summary>
-                <div class="cheat-body">
-                    <strong>Inspektion (10–30s):</strong> <span class="cmd-code">Oberkoerper / Thorax / Ruecken / Leiste checken</span><br>
-                    <strong>Diagnostik:</strong> <span class="cmd-code">Atemfrequenz</span> (10s Audio) <span class="cmd-code">Lunge abhoeren</span> <span class="cmd-code">Pulsoximeter / SpO2</span> (Reevaluation ~18s nach O2)<br>
-                    <strong>Massnahmen:</strong> <span class="cmd-code">Sauerstoff [X] Liter</span> <span class="cmd-code">Chest Seal</span> <span class="cmd-code">Oberkoerper hoch</span><br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein B-Problem</span> <span class="cmd-code">B-Problem unter Kontrolle / versorgt</span> <span class="cmd-code">Weiter mit C</span>
+                <div class="cs-row">
+                    <strong>B – Breathing (Atmung)</strong>
+                    Inspektion (10–30 s): <em>„Oberkoerper / Thorax / Ruecken / Leiste checken“</em> &bull; Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) &bull; Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) &bull; Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene C – Circulation (Kreislauf)</summary>
-                <div class="cheat-body">
-                    <strong>Diagnostik:</strong> <span class="cmd-code">Radialispuls tasten</span> <span class="cmd-code">Puls auszaehlen</span> (10s Ton) <span class="cmd-code">Blutdruck</span> <span class="cmd-code">Recap-Zeit</span><br>
-                    <strong>Massnahmen:</strong> <span class="cmd-code">Schocklage</span> <span class="cmd-code">Beine hoch</span><br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein C-Problem</span> <span class="cmd-code">C-Problem unter Kontrolle / stabil</span> <span class="cmd-code">Weiter mit D</span>
+                <div class="cs-row">
+                    <strong>C – Circulation (Kreislauf)</strong>
+                    <em>„Radialispuls tasten“</em> &bull; <em>„Puls auszaehlen“</em> (10 s Tonmessung) &bull; <em>„Blutdruck / Kreislauf“</em> &bull; <em>„Recap-Zeit“</em> &bull; Massnahme: <em>„Schocklage / Beine hoch“</em> &bull; Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene D – Disability (Neurologie)</summary>
-                <div class="cheat-body">
-                    <strong>Diagnostik:</strong> <span class="cmd-code">Blutzucker / BZ</span> <span class="cmd-code">Pupillenreaktion</span> <span class="cmd-code">BEFAST-Schema</span> (oder einzeln: <span class="cmd-code">Gleichgewicht</span> <span class="cmd-code">Sehstoerung</span> <span class="cmd-code">Laecheln</span> <span class="cmd-code">Armvorhalte</span> <span class="cmd-code">Sprache pruefen</span>)<br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein D-Problem</span> <span class="cmd-code">D-Problem unter Kontrolle / erfasst</span> <span class="cmd-code">Weiter mit E</span>
+                <div class="cs-row">
+                    <strong>D – Disability (Neurologie)</strong>
+                    <em>„Blutzucker / BZ“</em> &bull; <em>„Pupillenreaktion“</em> &bull; <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstoerung, Laecheln, Armvorhalte, Sprache pruefen</em>) &bull; Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Ebene E – Exposure & Environment (Anamnese & Bodycheck)</summary>
-                <div class="cheat-body">
-                    <strong>Bodycheck (12s):</strong> <span class="cmd-code">Ich fuehre einen Bodycheck durch</span> <span class="cmd-code">Koerper komplett von Kopf bis Fuss untersuchen</span><br>
-                    <strong>SAMPLER (gesamt / einzeln):</strong> <span class="cmd-code">SAMPLER</span> <span class="cmd-code">Symptome</span> <span class="cmd-code">Allergien</span> <span class="cmd-code">Medikamente</span> <span class="cmd-code">Vorerkrankungen</span> <span class="cmd-code">Letzte Mahlzeit</span> <span class="cmd-code">Ereignis</span> <span class="cmd-code">Risikofaktoren</span><br>
-                    <strong>Zeitfenster & Set:</strong> <span class="cmd-code">Symptombeginn / Last Seen Well</span> <span class="cmd-code">Notfallset / EpiPen</span><br>
-                    <strong>Abschluss:</strong> <span class="cmd-code">Kein E-Problem</span> <span class="cmd-code">E-Problem unter Kontrolle / abgeschlossen</span> <span class="cmd-code">xABCDE abgeschlossen</span>
+                <div class="cs-row">
+                    <strong>E – Exposure &amp; Anamnese</strong>
+                    <em>„Ich fuehre einen Bodycheck durch“</em> / <em>„Koerper komplett von Kopf bis Fuß untersuchen“</em> (12 s) &bull; <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> &bull; <em>„Symptombeginn / Last Seen Well“</em> &bull; Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>Reanimation, Team-CPR & AED</summary>
-                <div class="cheat-body">
-                    <strong>CPR:</strong> <span class="cmd-code">Herzdruckmassage starten</span> <span class="cmd-code">30 zu 2</span> <span class="cmd-code">Beatmungsbeutel anschliessen</span><br>
-                    <strong>Team-Wechsel:</strong> <span class="cmd-code">Buddy uebernimmt Herzdruckmassage</span> <span class="cmd-code">Buddy uebernimmt Beatmung</span> <span class="cmd-code">Wechsel / Abloesen</span><br>
-                    <strong>AED:</strong> <span class="cmd-code">Hol einen AED</span> (App-AED) <span class="cmd-code">Ich klebe Pads / AED angelegt</span> (eigener Trainer) <span class="cmd-code">Kein AED</span> <span class="cmd-code">Schock abgeben</span>
+                <div class="cs-row">
+                    <strong>Reanimation, Team-CPR &amp; AED</strong>
+                    <em>„Herzdruckmassage starten“</em> &bull; <em>„30 zu 2“</em> &bull; <em>„Beatmungsbeutel anschliessen“</em> &bull; Rollenwechsel: <em>„Buddy uebernimmt Herzdruckmassage / Beatmung“</em>, <em>„Wechsel“</em> &bull; AED: <em>„Hol einen AED“</em> (App-AED) oder <em>„Ich klebe Pads“</em> (eigener AED-Trainer), <em>„Kein AED“</em>, <em>„Schock abgeben“</em>
                 </div>
-            </details>
-
-            <details class="cheat-accordion">
-                <summary>RTW-Uebergabe & Abschluss</summary>
-                <div class="cheat-body">
-                    <strong>Starten:</strong> Button <span class="cmd-code">Uebergabe an den RTW</span> druecken oder sagen.<br>
-                    <strong>Struktur:</strong> 1. Einsatzgrund/Verdacht • 2. xABCDE-Befunde • 3. Vitalwerte • 4. Massnahmen • 5. SAMPLER.<br>
-                    <strong>Beenden:</strong> <span class="cmd-code">Uebergabe fertig</span> sagen oder auf <span class="cmd-code">Uebergabe abschliessen</span> tippen.
+                <div class="cs-row">
+                    <strong>RTW-Uebergabe</strong>
+                    Start: <em>„Uebergabe an den RTW“</em> &bull; Nenne Verdacht, xABCDE-Befunde, Vitalwerte, Massnahmen &amp; SAMPLER &bull; Ende: <em>„Uebergabe fertig“</em> oder Button <em>„Uebergabe auswerten“</em>
                 </div>
-            </details>
+            </div>
         </div>
 
         <div class="guide-section">
             <h3>3. Beispiel-Durchlauf</h3>
             <div class="example-flow">
-                <strong>Du:</strong> „Patient ansprechen.“ → <em>Lage antwortet</em><br>
-                <strong>Du:</strong> 5× „Kein Blut, keine Wunde.“ → „Kein X-Problem, weiter mit A.“<br>
-                <strong>Du:</strong> „Mundraum checken.“ → „Atemweg gesichert, weiter mit B.“<br>
-                <strong>Du:</strong> „Oberkoerper checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
-                <strong>Du:</strong> „Radialispuls tasten, Blutdruck und Recap-Zeit. BZ, Pupillenreaktion und BEFAST.“<br>
-                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ → „E-Problem unter Kontrolle.“<br>
-                <strong>Du:</strong> „Uebergabe an den RTW.“ → <em>Deine Uebergabe sprechen</em> → „Uebergabe fertig.“
+                <strong>Du:</strong> „Patient ansprechen.“ &rarr; <em>Lage antwortet</em><br>
+                <strong>Du:</strong> 5&times; „Kein Blut, keine Wunde.“ &rarr; „Kein X-Problem, weiter mit A.“<br>
+                <strong>Du:</strong> „Mundraum und Atemweg checken.“ &rarr; „Atemweg gesichert, weiter mit B.“<br>
+                <strong>Du:</strong> „Oberkoerper, Ruecken und Leiste checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
+                <strong>Du:</strong> „Radialispuls tasten, Blutdruck und Recap-Zeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
+                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ &rarr; „E-Problem unter Kontrolle.“<br>
+                <strong>Du:</strong> „Uebergabe an den RTW.“ &rarr; <em>Deine Uebergabe sprechen</em> &rarr; „Uebergabe fertig.“
             </div>
         </div>
 
-        <button type="button" style="width: 100%;" onclick="toggleGuide(false)">Verstanden, zurueck zum Einsatz</button>
+        <button id="guideCloseBtn" type="button" style="width: 100%;" onclick="toggleGuide(false)">Verstanden, zurueck zum Einsatz</button>
     </div>
 </div>
 
@@ -911,23 +1185,155 @@ var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
 
+// Optionaler Toggle: Entlastungspunktion (Spannungspneumothorax) – Standard: AUS
+var allowTensionPneumo = false;
+try { allowTensionPneumo = localStorage.getItem('fyr_tension_pneumo_enabled') === '1'; } catch (e) { allowTensionPneumo = false; }
+
+function updatePneumoToggleUi() {
+    var btn = document.getElementById('pneumoToggleBtn');
+    if (!btn) return;
+    btn.textContent = allowTensionPneumo ? "EIN" : "AUS";
+    btn.classList.toggle('active', allowTensionPneumo);
+}
+
+function toggleTensionPneumo() {
+    allowTensionPneumo = !allowTensionPneumo;
+    try { localStorage.setItem('fyr_tension_pneumo_enabled', allowTensionPneumo ? '1' : '0'); } catch (e) {}
+    updatePneumoToggleUi();
+    updateReadyStatusText();
+}
+
+function isTensionPneumoScenario(sc) {
+    if (!sc) return false;
+    if (sc.id === "pneumo") return true;
+    var critStr = (sc.criticalAction || []).join(" ").toLowerCase();
+    var metaStr = ((sc.title || "") + " " + (sc.debriefing || "")).toLowerCase();
+    if (critStr.indexOf("entlastung") !== -1 || critStr.indexOf("punktion") !== -1 || critStr.indexOf("dekompression") !== -1) {
+        return true;
+    }
+    if (metaStr.indexOf("spannungspneumothorax") !== -1 || metaStr.indexOf("entlastungspunktion") !== -1) {
+        return true;
+    }
+    return false;
+}
+
+function getEligibleScenarios() {
+    if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) return [];
+    var filtered = [];
+    for (var i = 0; i < SCENARIOS.length; i++) {
+        if (!allowTensionPneumo && isTensionPneumoScenario(SCENARIOS[i])) continue;
+        filtered.push(SCENARIOS[i]);
+    }
+    return filtered.length ? filtered : SCENARIOS;
+}
+
+function updateReadyStatusText() {
+    if (!statusText || mode !== "idle") return;
+    if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
+        statusText.style.color = '#ef4444';
+        statusText.textContent = 'Fehler: szenarien.js wurde nicht gefunden!';
+    } else {
+        var eligibleCount = getEligibleScenarios().length;
+        statusText.textContent = 'Bereit (' + eligibleCount + ' Einsaetze aktiv). Druecke Einsatzuebernahme.';
+    }
+}
+
+updatePneumoToggleUi();
+updateReadyStatusText();
+
+// Erststart-Willkommen & 3-Schritte-Spotlight-Tour
+var tourStepIndex = 0;
+var tourSteps = [
+    {
+        targetId: "briefingBtn",
+        badge: "Schritt 1 von 3",
+        title: "Tiefere Briefing-Informationen",
+        text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle nach xABCDE-Ebenen, Funk-Hinweise und einen Beispiel-Durchlauf.",
+        btnLabel: "Weiter"
+    },
+    {
+        targetId: "pneumoOptionBar",
+        badge: "Schritt 2 von 3",
+        title: "Optionale Entlastungspunktion",
+        text: "Standardmaessig deaktiviert, da sie keine regulaere First-Responder-Massnahme ist. Wenn du den Schalter auf <strong>EIN</strong> stellst, mischt der Zufallsgenerator auch Spannungspneumothorax-Faelle mit Entlastungspunktion unter.",
+        btnLabel: "Weiter"
+    },
+    {
+        targetId: "startBtn",
+        badge: "Schritt 3 von 3",
+        title: "Einsatzuebernahme starten",
+        text: "Mit einem Tipp auf <strong>Einsatzuebernahme</strong> startet dein zufaelliger Sachverhalt inklusive Sprachsteuerung. Viel Erfolg im Einsatz!",
+        btnLabel: "Fertig"
+    }
+];
+
+function clearTourHighlights() {
+    for (var i = 0; i < tourSteps.length; i++) {
+        var el = document.getElementById(tourSteps[i].targetId);
+        if (el) el.classList.remove('tour-spotlight');
+    }
+}
+
+function renderSpotlightStep(idx) {
+    clearTourHighlights();
+    var step = tourSteps[idx];
+    if (!step) {
+        finishOnboarding();
+        return;
+    }
+    var targetEl = document.getElementById(step.targetId);
+    if (targetEl) {
+        targetEl.classList.add('tour-spotlight');
+        try { targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+    document.getElementById('tourStepBadge').textContent = step.badge;
+    document.getElementById('tourStepTitle').textContent = step.title;
+    document.getElementById('tourStepText').innerHTML = step.text;
+    document.getElementById('tourNextBtn').textContent = step.btnLabel;
+}
+
+function startSpotlightTour() {
+    document.getElementById('welcomeModal').classList.add('hidden');
+    document.getElementById('tourDimmer').classList.remove('hidden');
+    document.getElementById('tourBox').classList.remove('hidden');
+    tourStepIndex = 0;
+    renderSpotlightStep(tourStepIndex);
+}
+
+function nextSpotlightStep() {
+    tourStepIndex++;
+    if (tourStepIndex >= tourSteps.length) {
+        finishOnboarding();
+    } else {
+        renderSpotlightStep(tourStepIndex);
+    }
+}
+
+function finishOnboarding() {
+    clearTourHighlights();
+    document.getElementById('welcomeModal').classList.add('hidden');
+    document.getElementById('tourDimmer').classList.add('hidden');
+    document.getElementById('tourBox').classList.add('hidden');
+    try { localStorage.setItem('fyr_onboarding_seen', '1'); } catch (e) {}
+}
+
 function toggleGuide(show) {
     var modal = document.getElementById('guideModal');
     if (!modal) return;
-    if (show) modal.classList.remove('hidden');
-    else modal.classList.add('hidden');
+    if (show) {
+        modal.classList.remove('hidden');
+    } else {
+        modal.classList.add('hidden');
+    }
 }
 
-if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
-    if (statusText) {
-        statusText.style.color = '#ef4444';
-        statusText.textContent = 'Fehler: szenarien.js wurde nicht gefunden!';
+(function checkFirstStartOnboarding() {
+    var seen = false;
+    try { seen = localStorage.getItem('fyr_onboarding_seen') === '1'; } catch (e) { seen = false; }
+    if (!seen) {
+        document.getElementById('welcomeModal').classList.remove('hidden');
     }
-} else {
-    if (statusText) {
-        statusText.textContent = 'Bereit (' + SCENARIOS.length + ' Einsaetze geladen). Druecke Einsatzuebernahme.';
-    }
-}
+})();
 
 var weights = {};
 try { weights = JSON.parse(localStorage.getItem('fr_weights')) || {}; } catch (e) { weights = {}; }
@@ -950,7 +1356,7 @@ var hiddenThoraxActive = false, hiddenThoraxType = "", hiddenThoraxLocation = ""
 var hiddenThoraxSearching = false, hiddenThoraxFound = false, hiddenThoraxTreated = false;
 var waitingForRRCount = false, expectedRR = 16;
 var waitingForHRCount = false, expectedHR = 80;
-var mode = "idle", handoverTranscript = "", handoverRawParts = [];
+var mode = "idle", handoverTranscript = "", handoverRawTranscript = "";
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
 
@@ -1563,7 +1969,7 @@ function initSpeechRecognition() {
     };
     recognition.onend = function() {
         micDot.classList.remove('active');
-        if (mode !== "idle") setTimeout(function() { try { recognition.start(); } catch (e) {} }, 300);
+        if (mode !== "idle") setTimeout(function() { try { recognition.start(); } catch (e) {} }, 80);
     };
     recognition.onresult = function(event) {
         if (isSpeaking) return;
@@ -1576,21 +1982,23 @@ function initSpeechRecognition() {
 
 function startScenario() {
     try {
-        if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
+        var eligible = getEligibleScenarios();
+        if (!eligible.length) {
             addLog("Fehler: szenarien.js fehlt!", "alert");
             return;
         }
+        finishOnboarding();
         toggleGuide(false);
         loadVoices();
         resetAedState();
         clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer); clearTimeout(speakFallbackTimer);
 
         var pool = [];
-        for (var i = 0; i < SCENARIOS.length; i++) {
-            var w = weights[SCENARIOS[i].id] || 1;
-            for (var j = 0; j < w; j++) pool.push(SCENARIOS[i]);
+        for (var i = 0; i < eligible.length; i++) {
+            var w = weights[eligible[i].id] || 1;
+            for (var j = 0; j < w; j++) pool.push(eligible[i]);
         }
-        currentScenario = pool[Math.floor(Math.random() * pool.length)] || SCENARIOS[0];
+        currentScenario = pool[Math.floor(Math.random() * pool.length)] || eligible[0];
         interventionDone = false; isWorse = false; waitingForRRCount = false; waitingForHRCount = false;
         isReanimation = !!currentScenario.reanimation;
         cprStarted = false; ventilationStarted = false; cprPerformer = "none";
@@ -1617,8 +2025,8 @@ function startScenario() {
         ];
         hiddenBleedLocation = bleedLocs[hiddenBleedStep - 1];
 
-        hiddenThoraxActive = !isReanimation && !hiddenBleedActive && currentScenario.id !== "pneumo" && (Math.random() < 0.35);
-        hiddenThoraxType = Math.random() < 0.5 ? "open_wound" : "tension_pneumo";
+        hiddenThoraxActive = !isReanimation && !hiddenBleedActive && !isTensionPneumoScenario(currentScenario) && (Math.random() < 0.35);
+        hiddenThoraxType = (allowTensionPneumo && Math.random() < 0.5) ? "tension_pneumo" : "open_wound";
         var thoraxSites = [
             "an der rechten vorderen Brustwand unterhalb des Schluesselbeins",
             "in der linken seitlichen Flanke unter dem Arm",
@@ -1628,7 +2036,7 @@ function startScenario() {
         hiddenThoraxLocation = thoraxSites[Math.floor(Math.random() * thoraxSites.length)];
         hiddenThoraxSearching = false; hiddenThoraxFound = false; hiddenThoraxTreated = false;
 
-        mode = "active"; handoverTranscript = ""; handoverRawParts = []; logBox.innerHTML = "";
+        mode = "active"; handoverTranscript = ""; handoverRawTranscript = ""; logBox.innerHTML = "";
         document.getElementById('logCard').classList.remove('hidden');
         document.getElementById('rrBanner').classList.add('hidden');
         document.getElementById('handoverCard').classList.add('hidden');
@@ -1728,24 +2136,40 @@ function detectClosedLayer(clean) {
     return null;
 }
 
+function updateLiveHandoverUi() {
+    var liveBox = document.getElementById('handoverLiveText');
+    if (liveBox) {
+        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Uebergabe...";
+    }
+    var st = analyzeHandoverStructure(handoverTranscript);
+    var map = {
+        "hoTag-diag": st.hasDiagnosis,
+        "hoTag-abcde": st.hasAbcde,
+        "hoTag-vitals": st.hasVitals,
+        "hoTag-actions": st.hasActions,
+        "hoTag-sampler": st.hasSampler
+    };
+    for (var id in map) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('hit', !!map[id]);
+    }
+}
+
 function processCommand(cmd) {
     var clean = normalizeText(cmd);
     if (mode === "handover") {
-        if (hasAny(clean, ["uebergabe fertig", "uebergabe abschliessen", "fertig", "ende"])) {
-            var stripped = clean.replace(/\b(uebergabe fertig|uebergabe abschliessen|fertig|ende)\b/g, "").trim();
-            if (stripped.length > 2) {
-                handoverTranscript += " " + stripped;
-                handoverRawParts.push(cmd.trim());
+        var endMatch = clean.match(/\b(uebergabe\s+(?:ist\s+)?(?:fertig|beendet|abgeschlossen|auswerten|ende)|rtw\s+uebergabe\s+fertig)\b/);
+        if (endMatch) {
+            var stripped = cmd.replace(/\b(übergabe|uebergabe|rtw[\s-]*übergabe|rtw[\s-]*uebergabe)\s+(?:ist\s+)?(?:fertig|beendet|abgeschlossen|auswerten|ende)\b/gi, "").trim();
+            if (stripped) {
+                handoverRawTranscript += " " + stripped;
+                handoverTranscript += " " + normalizeText(stripped);
             }
             evaluateHandover();
         } else {
+            handoverRawTranscript += " " + cmd.trim();
             handoverTranscript += " " + clean;
-            handoverRawParts.push(cmd.trim());
-            var liveEl = document.getElementById('handoverLiveText');
-            if (liveEl) {
-                liveEl.textContent = handoverRawParts.join(" ");
-                liveEl.scrollTop = liveEl.scrollHeight;
-            }
+            updateLiveHandoverUi();
         }
         return;
     }
@@ -1775,7 +2199,6 @@ function processCommand(cmd) {
         }
     }
 
-    // Team-CPR Rollenwechsel (Buddy uebernimmt Herzdruckmassage oder Beatmung)
     var buddyTakesCpr = (
         (hasAny(clean, ["buddy", "partner", "kollege", "du"]) && hasAny(clean, ["herzdruckmassage", "thoraxkompression", "kompression", "drueck", "reanimation"])) ||
         hasAny(clean, ["uebernimm die herzdruckmassage", "uebernimm das druecken", "ich beatme"])
@@ -1819,7 +2242,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Standard-Start der Herzdruckmassage
     if (hasAny(clean, ["herzdruckmassage", "thoraxkompression", "reanimation", "cpr", "druecken"])) {
         isReanimation = true;
         cprStarted = true;
@@ -1834,7 +2256,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Beatmungsbeutel anschliessen / vorbereiten vs. aktive Beatmung
     if (hasAny(clean, ["beatmungsbeutel", "ambu beutel", "ambubeutel", "beutel maske", "beutelmaske", "maske beutel"])) {
         recordAction("Beatmungsbeutel angeschlossen");
         if (hasAny(clean, ["beatme", "30 zu 2", "30 2", "uebernimm"])) {
@@ -1952,7 +2373,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Radialispuls & Puls-Auszählen (Ebene C)
     if (hasAny(clean, ["puls auszaehlen", "puls zaehlen", "pulsfrequenz auszaehlen", "pulsfrequenz zaehlen", "radialispuls auszaehlen", "radialispuls zaehlen"])) {
         var radialEvalCount = getRadialPulseAssessment();
         if (!radialEvalCount.palpable) {
@@ -1985,7 +2405,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Gezielte Blutzuckermessung (ohne GCS-Ausgabe)
     if (hasAny(clean, ["blutzucker", "glukose", "glucose", "zucker"]) || /\bbz\b/.test(clean)) {
         recordAction("Blutzucker gemessen");
         if (currentScenario.bz) {
@@ -2002,7 +2421,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // BEFAST / FAST Schlaganfall-Screening (D)
     var befastKeywords = [
         "befast", "fast schema", "fast test", "fast", "schlaganfall", "apoplex",
         "gleichgewicht", "schwindel", "sehstoerung", "doppelbilder", "gesichtsfeld",
@@ -2031,7 +2449,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Symptombeginn / Last Seen Well (E / SAMPLER)
     if (hasAny(clean, ["symptombeginn", "last seen well", "zuletzt gesund", "seit wann", "wann hat es angefangen", "wann begonnen", "zeitfenster"])) {
         onsetChecked = true;
         recordAction("Symptombeginn (Last Seen Well) erfragt");
@@ -2043,7 +2460,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // Hybrid-SAMPLER: Gesamtabfrage vs. Einzelabfragen (E)
     if (hasAny(clean, ["sampler", "anamnese", "vorgeschichte"])) {
         samplerChecked = true;
         recordAction("SAMPLER-Anamnese erhoben");
@@ -2070,7 +2486,6 @@ function processCommand(cmd) {
         }
     }
 
-    // Vollständiger Bodycheck von Kopf bis Fuß (E)
     var bodycheckPhrases = [
         "bodycheck", "kopf bis fuss", "ganzkoerper", "koerperliche untersuchung", "dcap",
         "koerper komplett", "komplett untersuchen", "komplett checken", "komplett abchecken"
@@ -2098,7 +2513,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // 1. Blood-Sweep (x): Strikt nur Hals & Extremitaeten
     if (hasAny(clean, ["kein blut", "keine wunde", "haende sauber"])) {
         var prevCount = bloodSweepCount;
         if (clean.indexOf("hals") !== -1) bloodSweepCount = Math.max(bloodSweepCount + 1, 1);
@@ -2120,7 +2534,6 @@ function processCommand(cmd) {
         return;
     }
 
-    // 2. Thorax-, Ruecken- & Leisten-Inspektion (B)
     var thoraxRegions = ["oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stichwunde", "schusswunde"];
     var thoraxVerbs = ["check", "untersuch", "pruef", "abtast", "freimach", "frei mach", "entkleid", "inspektion", "anschauen", "ansehen", "absuch", "suchen", "kontrollier"];
     if (hasAny(clean, thoraxRegions) && hasAny(clean, thoraxVerbs)) {
@@ -2190,6 +2603,7 @@ function processCommand(cmd) {
 
     var actions = [
         { keywords: ["hands on red", "hand on red", "hans on red", "hands on read", "hands on rett", "manueller druck", "manuelle kompression", "direkter druck", "direkte kompression", "kompression", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "abdruecken", "hand auf die wunde", "hand auf die blutung"], type: "manual_pressure", tag: "Hands on Red / Manueller Druck", reply: "Verstanden, Hands on Red – manueller Druck auf die Blutung steht." },
+        { keywords: ["entlastungspunktion", "thoraxentlastung", "thoraxpunktion", "nadeldekompression", "dekompression", "monaldi", "buelau"], type: "decompression", tag: "Entlastungspunktion (Thorax)", reply: "Verstanden, Entlastungspunktion wird durchgefuehrt – Luft entweicht zischend, der Brustkorb entlastet sich." },
         { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", tag: "Chest Seal", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
         { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", tag: "Tourniquet angelegt", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
         { keywords: ["druckverband"], type: "bleed", tag: "Druckverband", reply: "Verstanden, Druckverband wird angelegt." },
@@ -2201,7 +2615,7 @@ function processCommand(cmd) {
         { keywords: ["esmarch", "ueberstrecken", "kinn anheben"], type: "airway", tag: "Esmarch-Handgriff", reply: "Verstanden, Atemwege werden durch Esmarch-Handgriff freigehalten." },
         { keywords: ["absaugen", "absaugung"], type: "airway", tag: "Mundraum abgesaugt", reply: "Verstanden, Mundraum wird abgesaugt." },
         { keywords: ["seitenlage"], type: "airway", tag: "Stabile Seitenlage", reply: "Verstanden, Patient wird in stabile Seitenlage gedreht." },
-        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", tag: "Kuehlung", reply: "Verstanden, Halsbereich wird vorsichtig gekuehlt." },
+        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", tag: "Kuehlung", reply: "Verstanden, Kuehlung wird durchgefuehrt." },
         { keywords: ["oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "halbsitzend", "sitzend lagern"], type: "other", tag: "Oberkoerperhochlagerung", reply: "Verstanden, Oberkoerper wird erhoeht gelagert." },
         { keywords: ["schocklage", "beine hoch"], type: "other", tag: "Schocklage", reply: "Verstanden, Patient wird in Schocklage gebracht." },
         { keywords: ["waerme", "decke", "rettungsdecke"], type: "other", tag: "Waermeerhalt (Rettungsdecke)", reply: "Verstanden, Waermeerhalt mit Rettungsdecke ist sichergestellt." },
@@ -2212,6 +2626,10 @@ function processCommand(cmd) {
     for (var aIdx = 0; aIdx < actions.length; aIdx++) {
         var act = actions[aIdx];
         if (hasAny(clean, act.keywords)) {
+            if (act.type === "decompression" && !allowTensionPneumo) {
+                speak("Hinweis: Die Entlastungspunktion ist aktuell deaktiviert, da sie keine regulaere First-Responder-Massnahme ist.", "alert");
+                return;
+            }
             if (act.type === "manual_pressure") {
                 hiddenBleedManualPressure = true;
                 if (hiddenBleedFound && !hiddenBleedTreated) addLog("Sofortmassnahme: Manueller Druck auf entdeckte Blutung!", "buddy");
@@ -2221,6 +2639,10 @@ function processCommand(cmd) {
                 return;
             }
             recordAction(act.tag);
+            if (act.type === "decompression" && hiddenThoraxFound && hiddenThoraxType === "tension_pneumo" && !hiddenThoraxTreated) {
+                hiddenThoraxTreated = true;
+                addLog("Spannungspneumothorax durch Entlastungspunktion behoben!", "buddy");
+            }
             if (act.type === "thorax" && hiddenThoraxFound && !hiddenThoraxTreated) { hiddenThoraxTreated = true; addLog("Thoraxwunde mit Chest Seal versorgt!", "buddy"); }
             if ((act.type === "bleed" || act.type === "tourniquet") && hiddenBleedFound && !hiddenBleedTreated) { hiddenBleedTreated = true; addLog("Entdeckte Blutung versorgt!", "buddy"); }
             if (act.type === "advanced_airway") {
@@ -2230,7 +2652,7 @@ function processCommand(cmd) {
             if (act.type === "airway" && airwayBlocked) { airwayBlocked = false; addLog("Atemwegsverlegung behoben!", "buddy"); }
             for (var crIdx = 0; crIdx < currentScenario.criticalAction.length; crIdx++) {
                 var crit = currentScenario.criticalAction[crIdx];
-                if ((clean.indexOf(crit) !== -1 || (act.type === "tourniquet" && crit === "tourniquet") || (act.type === "manual_pressure" && (crit === "manueller druck" || crit === "manuelle kompression"))) && !interventionDone) {
+                if ((clean.indexOf(crit) !== -1 || (act.type === "decompression" && (crit.indexOf("entlastung") !== -1 || crit.indexOf("punktion") !== -1)) || (act.type === "tourniquet" && crit === "tourniquet") || (act.type === "manual_pressure" && (crit === "manueller druck" || crit === "manuelle kompression"))) && !interventionDone) {
                     interventionDone = true;
                     addLog("Kritische Basismassnahme (" + act.tag.toUpperCase() + ") bestaetigt!", "buddy");
                 }
@@ -2254,8 +2676,10 @@ function processCommand(cmd) {
             speak("Warte kurz, die Inspektion von Oberkoerper und Ruecken laeuft noch!", "alert");
             return;
         }
-        if (closedKey === "b" && hiddenThoraxActive && hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) {
-            speak("Stopp, die offene Thoraxwunde zieht noch Luft! Versorge sie zuerst.", "alert");
+        if (closedKey === "b" && hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
+            speak(hiddenThoraxType === "open_wound"
+                ? "Stopp, die offene Thoraxwunde zieht noch Luft! Versorge sie zuerst."
+                : "Stopp, der Spannungspneumothorax ist noch nicht entlastet!", "alert");
             return;
         }
         if (closedKey === "e" && bodycheckRunning) {
@@ -2312,18 +2736,10 @@ function triggerHandoverMode() {
     clearTimeout(rtwArrivalTimer);
     hiddenThoraxSearching = false;
     bodycheckRunning = false;
-    mode = "handover";
-    handoverTranscript = "";
-    handoverRawParts = [];
-
-    var hoCard = document.getElementById('handoverCard');
-    var hoLive = document.getElementById('handoverLiveText');
-    if (hoLive) {
-        hoLive.innerHTML = '<span class="handover-live-placeholder">Warte auf deine Spracheingabe... (Beende mit „Uebergabe fertig“ oder dem Button unten)</span>';
-    }
-    if (hoCard) hoCard.classList.remove('hidden');
-
-    statusText.textContent = "Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende Uebergabe fertig.";
+    mode = "handover"; handoverTranscript = ""; handoverRawTranscript = "";
+    document.getElementById('handoverCard').classList.remove('hidden');
+    updateLiveHandoverUi();
+    statusText.textContent = "Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.";
     speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
 }
 
@@ -2332,140 +2748,104 @@ function matchesHandoverKeyword(transcript, kw) {
     if (transcript.indexOf(normKw) !== -1) return true;
 
     var keywordSynonyms = {
-        "akutes koronarsyndrom": ["herzinfarkt", "myokardinfarkt", "infarkt", "acs", "stemi", "nstemi", "brustschmerz", "koronar"],
+        "akutes koronarsyndrom": ["herzinfarkt", "myokardinfarkt", "infarkt", "acs", "stemi", "nstemi", "brustschmerz", "koronarsyndrom"],
         "acs": ["herzinfarkt", "myokardinfarkt", "infarkt", "akutes koronarsyndrom", "stemi", "nstemi", "brustschmerz"],
-        "herzinfarkt": ["akutes koronarsyndrom", "myokardinfarkt", "infarkt", "acs", "brustschmerz"],
-        "schlaganfall": ["apoplex", "insult", "hirninfarkt", "stroke", "halbseitenlaehmung", "hemiparese", "sprachstoerung", "befast"],
-        "apoplex": ["schlaganfall", "insult", "hirninfarkt", "stroke", "befast"],
-        "hypoglykaemie": ["unterzucker", "unterzuckerung", "niedriger blutzucker", "blutzucker", "glukose", "zucker"],
-        "unterzuckerung": ["hypoglykaemie", "unterzucker", "blutzucker", "glukose"],
-        "spannungspneumothorax": ["pneumothorax", "pneu", "kollabierte lunge", "thorax", "entlastung"],
-        "pneumothorax": ["spannungspneumothorax", "pneu", "kollabierte lunge", "thorax"],
-        "anaphylaxie": ["allergischer schock", "allergische reaktion", "anaphylaktischer schock", "allergie", "quaddeln", "schwellung"],
-        "atemnot": ["dyspnoe", "luftnot", "kurzatmig", "tachypnoe", "atemfrequenz"],
-        "dyspnoe": ["atemnot", "luftnot", "kurzatmig", "tachypnoe"],
-        "sauerstoff": ["o2", "liter", "nasenbrille", "maske", "reservoir"],
-        "saettigung": ["spo2", "pulsoxi", "sauerstoffsaettigung", "prozent"],
-        "spo2": ["saettigung", "pulsoxi", "sauerstoffsaettigung", "prozent"],
-        "blutdruck": ["rr", "systolisch", "hypertonie", "hypotonie", "zu"],
-        "tourniquet": ["abgebunden", "abbinder", "blutung gestoppt", "blutstillung"],
-        "druckverband": ["blutung versorgt", "kompression", "verbunden"],
-        "chest seal": ["thoraxpflaster", "ventilpflaster", "stichwunde abgeklebt", "luftdicht"],
-        "reanimation": ["herzdruckmassage", "cpr", "kreislaufstillstand", "stillstand", "druecken", "30 zu 2"],
-        "aed": ["defibrillator", "defi", "schock", "elektroden", "pads"],
-        "giemen": ["spastik", "obstruktion", "asthma", "copd", "exspirium", "pfeifen"],
-        "copd": ["exazerbation", "raucher", "atemnot", "giemen", "heimbeatmung"],
-        "asthma": ["asthmaanfall", "giemen", "spastik", "atemnot", "spray"],
-        "krampfanfall": ["epilepsie", "krampf", "postiktal", "zuckungen"],
-        "intoxikation": ["vergiftung", "ueberdosis", "tabletten", "alkohol", "drogen"]
+        "herzinfarkt": ["akutes koronarsyndrom", "myokardinfarkt", "infarkt", "acs", "stemi", "nstemi"],
+        "schlaganfall": ["apoplex", "insult", "hirninfarkt", "stroke", "halbseitenlaehmung", "sprachstoerung"],
+        "apoplex": ["schlaganfall", "insult", "hirninfarkt", "stroke"],
+        "hypoglykaemie": ["unterzucker", "unterzuckerung", "niedriger blutzucker", "zuckerabfall", "unterzuckert"],
+        "blutzucker": ["bz", "glukose", "glucose", "zucker", "unterzucker"],
+        "spannungspneumothorax": ["pneumothorax", "pneu", "kollabierte lunge", "luft in der brust"],
+        "pneumothorax": ["spannungspneumothorax", "pneu", "kollabierte lunge"],
+        "anaphylaxie": ["allergischer schock", "allergische reaktion", "anaphylaktischer schock", "allergie", "wespenstich", "bienenstich"],
+        "copd": ["lungenkrankheit", "atemnot", "exazerbation", "obstruktiv"],
+        "asthma": ["asthmaanfall", "atemnot", "giemen", "spray"],
+        "sauerstoff": ["o2", "liter", "sauerstoffgabe", "maske", "nasenbrille"],
+        "seitenlage": ["stabile seitenlage", "auf die seite gedreht"],
+        "aspirationsgefahr": ["aspiration", "verschlucken", "keine orale gabe", "nichts zu trinken"],
+        "hitzschlag": ["ueberhitzung", "hitze", "hitzekollaps", "sonnenstich"],
+        "ueberhitzung": ["hitzschlag", "heiss", "hitze"],
+        "kuehlung": ["gekuehlt", "kuehlen", "schatten", "kuehlpack", "feuchte tuecher"],
+        "tachykardie": ["schneller puls", "hoher puls", "herzrasen", "puls 130", "puls 140"],
+        "hypotonie": ["niedriger blutdruck", "blutdruck niedrig", "schock", "blutdruckabfall"],
+        "schocklage": ["beine hoch", "beine hochgelagert"],
+        "oberkoerperhochlagerung": ["oberkoerper hoch", "oberkoerper erhoeht", "halbsitzend", "sitzend"],
+        "tourniquet": ["abgebunden", "abbinder"],
+        "druckverband": ["verband", "blutstillung", "kompression"],
+        "reanimation": ["herzdruckmassage", "cpr", "wiederbelebung", "kreislaufstillstand", "herzstillstand"]
     };
 
     var syns = keywordSynonyms[normKw];
     if (syns && hasAny(transcript, syns)) return true;
-
-    // Teilwort-Check fuer laengere Fachbegriffe (mind. 5 Zeichen)
-    if (normKw.length >= 5) {
-        var words = normKw.split(" ");
-        var allWordsFound = true;
-        for (var w = 0; w < words.length; w++) {
-            if (words[w].length >= 4 && transcript.indexOf(words[w]) === -1) {
-                allWordsFound = false;
-                break;
-            }
-        }
-        if (allWordsFound) return true;
-    }
     return false;
 }
 
-function evaluateHandoverStructure(transcript) {
-    var checks = [
-        {
-            label: "Einsatzgrund / Verdacht",
-            ok: hasAny(transcript, ["verdacht", "einsatz", "gemeldet", "patient", "patientin", "jahre", "infarkt", "acs", "schlaganfall", "apoplex", "unterzucker", "hypoglykaemie", "asthma", "copd", "anaphylaxie", "pneumothorax", "sturz", "unfall", "blutung", "reanimation", "stillstand", "krampf"])
-        },
-        {
-            label: "xABCDE-Befunde",
-            ok: hasAny(transcript, ["blutung", "atemweg", "atmung", "lunge", "giemen", "atemnot", "luftnot", "kreislauf", "puls", "radialis", "recap", "neurologie", "wach", "ansprechbar", "bewusstlos", "pupillen", "befast", "bodycheck", "schmerz"])
-        },
-        {
-            label: "Vitalwerte genannt",
-            ok: /\d+/.test(transcript) && hasAny(transcript, ["saettigung", "spo2", "prozent", "blutdruck", "rr", "puls", "frequenz", "atemfrequenz", "blutzucker", "bz", "liter", "zu"])
-        },
-        {
-            label: "Massnahmen benannt",
-            ok: hasAny(transcript, ["sauerstoff", "o2", "liter", "lagerung", "oberkoerper", "schocklage", "seitenlage", "tourniquet", "druckverband", "tamponade", "chest seal", "guedel", "wendl", "larynxtubus", "igel", "herzdruckmassage", "reanimation", "aed", "schock", "waerme", "decke", "notarzt", "nef"])
-        },
-        {
-            label: "SAMPLER / Verlauf",
-            ok: hasAny(transcript, ["allergie", "medikament", "vorerkrankung", "bekannt", "mahlzeit", "gegessen", "ereignis", "seit", "minuten", "begonnen", "symptombeginn", "sampler"])
-        }
-    ];
-    var passed = 0;
-    for (var i = 0; i < checks.length; i++) {
-        if (checks[i].ok) passed++;
-    }
+function analyzeHandoverStructure(transcript) {
+    var hasDiagnosis = hasAny(transcript, [
+        "verdacht", "diagnose", "infarkt", "acs", "koronar", "schlaganfall", "apoplex",
+        "hypoglykaemie", "unterzucker", "anaphylaxie", "allergi", "pneumothorax", "pneu",
+        "copd", "asthma", "krampf", "epilepsie", "blutung", "trauma", "sturz", "hitzschlag",
+        "reanimation", "stillstand", "vergiftung", "intox", "atemnot", "brustschmerz"
+    ]);
+    var hasAbcde = hasAny(transcript, [
+        "atemweg", "atmung", "lunge", "kreislauf", "puls", "blutdruck", "bewusstsein",
+        "pupillen", "befast", "blutung", "bodycheck", "xabcde", "abcde", "ansprechbar", "somnolent", "bewusstlos"
+    ]);
+    var hasVitals = /\d+/.test(transcript) || hasAny(transcript, [
+        "spo2", "saettigung", "atemfrequenz", "puls", "blutdruck", "rr", "blutzucker", "bz", "recap"
+    ]);
+    var hasActions = hasAny(transcript, [
+        "sauerstoff", "o2", "seitenlage", "oberkoerper", "schocklage", "tourniquet", "druckverband",
+        "tamponade", "chest seal", "entlastung", "guedel", "wendl", "larynxtubus", "igel", "herzdruckmassage",
+        "beatmung", "aed", "schock", "kuehlung", "gekuehlt", "decke", "waermeerhalt", "notarzt", "nef", "gelagert", "angelegt", "gegeben"
+    ]);
+    var hasSampler = hasAny(transcript, [
+        "vorerkrankung", "bekannt", "diabetes", "asthma", "copd", "hypertonie", "bluthochdruck",
+        "medikament", "nimmt", "insulin", "allergie", "mahlzeit", "gegessen", "ereignis",
+        "seit", "vor", "minuten", "stunde", "symptom", "sampler"
+    ]);
+
+    var count = (hasDiagnosis ? 1 : 0) + (hasAbcde ? 1 : 0) + (hasVitals ? 1 : 0) + (hasActions ? 1 : 0) + (hasSampler ? 1 : 0);
     return {
-        checks: checks,
-        passed: passed,
-        total: checks.length,
-        pct: Math.round((passed / checks.length) * 100)
+        hasDiagnosis: hasDiagnosis,
+        hasAbcde: hasAbcde,
+        hasVitals: hasVitals,
+        hasActions: hasActions,
+        hasSampler: hasSampler,
+        structureScore: Math.round((count / 5) * 100)
     };
 }
 
 function evaluateHandover() {
-    if (mode === "idle") return;
-    mode = "idle";
-    clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
+    if (mode !== "handover" && mode !== "active") return;
+    mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
-
     document.getElementById('handoverCard').classList.add('hidden');
 
     var elapsed = Math.floor((Date.now() - startTime) / 1000);
-    var normTranscript = normalizeText(handoverTranscript);
     var hits = 0, hitKeywords = [], missingKeywords = [];
-
     for (var i = 0; i < currentScenario.handoverKeywords.length; i++) {
         var kw = currentScenario.handoverKeywords[i];
-        if (matchesHandoverKeyword(normTranscript, kw)) {
+        if (matchesHandoverKeyword(handoverTranscript, kw)) {
             hits++;
             hitKeywords.push(kw);
         } else {
             missingKeywords.push(kw);
         }
     }
-    if (hiddenBleedFound) {
-        if (hasAny(normTranscript, ["zweite", "weitere", "blutung", "tourniquet", "druckverband", "tamponade"])) {
-            hitKeywords.push("entdeckte Blutung");
-        } else {
-            missingKeywords.push("entdeckte Blutung (Uebergabe)");
-        }
-    }
-    if (hiddenThoraxFound) {
-        if (hasAny(normTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken", "brust"])) {
-            hitKeywords.push("Thoraxbefund / Chest Seal");
-        } else {
-            missingKeywords.push("Thoraxbefund / Chest Seal (Uebergabe)");
-        }
-    }
-    if (isReanimation) {
-        if (hasAny(normTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) {
-            hitKeywords.push("Reanimationsbeginn / CPR");
-        } else {
-            missingKeywords.push("Reanimationsbeginn / CPR (Uebergabe)");
-        }
-    }
+    if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung"])) missingKeywords.push("entdeckte Blutung (Uebergabe)");
+    if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken", "entlastung"])) missingKeywords.push("Thoraxbefund / Versorgung (Uebergabe)");
+    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missingKeywords.push("Reanimationsbeginn / CPR (Uebergabe)");
 
     var keywordScore = currentScenario.handoverKeywords.length > 0
         ? Math.round((hits / currentScenario.handoverKeywords.length) * 100)
         : 100;
-    var structEval = evaluateHandoverStructure(normTranscript);
-    var score = normTranscript.length < 4
-        ? 0
-        : Math.round((keywordScore * 0.7) + (structEval.pct * 0.3));
+    var structureEval = analyzeHandoverStructure(handoverTranscript);
+    var combinedHandoverScore = handoverTranscript.trim()
+        ? Math.round((keywordScore * 0.65) + (structureEval.structureScore * 0.35))
+        : 0;
 
-    // Fehlende kritische Massnahmen sammeln
     var criticalIssues = [];
     if (isReanimation && !cprStarted) {
         criticalIssues.push("Keine Herzdruckmassage durchgefuehrt!");
@@ -2481,8 +2861,10 @@ function evaluateHandover() {
     if (hiddenBleedFound && !hiddenBleedTreated) {
         criticalIssues.push("Entdeckte versteckte Blutung (" + hiddenBleedLocation + ") wurde nicht dauerhaft versorgt!");
     }
-    if (hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) {
-        criticalIssues.push("Offene Thoraxwunde (" + hiddenThoraxLocation + ") wurde nicht mit Chest Seal versorgt!");
+    if (hiddenThoraxFound && !hiddenThoraxTreated) {
+        criticalIssues.push(hiddenThoraxType === "open_wound"
+            ? ("Offene Thoraxwunde (" + hiddenThoraxLocation + ") wurde nicht mit Chest Seal versorgt!")
+            : "Spannungspneumothorax wurde nicht entlastet!");
     }
     if (airwayBlocked) {
         criticalIssues.push("Atemwegsverlegung wurde nicht behoben!");
@@ -2497,11 +2879,10 @@ function evaluateHandover() {
         criticalIssues.push("xABCDE-Ebenen nicht vollstaendig abgeschlossen: " + openLayers.join(", "));
     }
 
-    // Debriefing-Karte befuellen
     document.getElementById('debriefTime').textContent = "Zeit: " + formatSec(elapsed) + " (" + elapsed + "s)";
     var scorePill = document.getElementById('debriefScore');
-    scorePill.textContent = "Uebergabe: " + score + "%";
-    scorePill.className = "metric-pill " + (score >= 75 ? "good" : (score >= 45 ? "mid" : "bad"));
+    scorePill.textContent = "Uebergabe: " + combinedHandoverScore + "%";
+    scorePill.className = "metric-pill " + (combinedHandoverScore >= 75 ? "good" : (combinedHandoverScore >= 45 ? "mid" : "bad"));
 
     var cleanDispatch = currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, "");
     document.getElementById('debriefSummaryText').innerHTML =
@@ -2509,7 +2890,39 @@ function evaluateHandover() {
 
     document.getElementById('debriefDiagnosisText').textContent = currentScenario.debriefing;
 
-    // Getroffene Massnahmen als gruene Chips darstellen
+    var hoStructEl = document.getElementById('debriefHandoverStructure');
+    var hoTransEl = document.getElementById('debriefHandoverTranscript');
+    var hoKwEl = document.getElementById('debriefHandoverKeywords');
+    hoKwEl.innerHTML = "";
+
+    if (!handoverRawTranscript.trim()) {
+        hoStructEl.innerHTML = "<span style='color:#fca5a5;'>Es wurde kein gesprochener Uebergabetext aufgezeichnet (entweder wurde vor dem Uebergabe-Modus gesprochen oder die Uebergabe sofort beendet).</span>";
+        hoTransEl.textContent = "„Keine Sprachaufnahme vorhanden.“";
+    } else {
+        var structParts = [
+            (structureEval.hasDiagnosis ? "&#10003; Verdacht/Grund" : "&#10007; Verdacht/Grund"),
+            (structureEval.hasAbcde ? "&#10003; xABCDE-Befunde" : "&#10007; xABCDE-Befunde"),
+            (structureEval.hasVitals ? "&#10003; Vitalwerte" : "&#10007; Vitalwerte"),
+            (structureEval.hasActions ? "&#10003; Massnahmen" : "&#10007; Massnahmen"),
+            (structureEval.hasSampler ? "&#10003; SAMPLER" : "&#10007; SAMPLER")
+        ];
+        hoStructEl.innerHTML = "<strong>Struktur (" + structureEval.structureScore + "%):</strong> " + structParts.join(" &bull; ");
+        hoTransEl.textContent = "Erkannter Text: „" + handoverRawTranscript.trim() + "“";
+
+        for (var hk = 0; hk < hitKeywords.length; hk++) {
+            var hChip = document.createElement('span');
+            hChip.className = "chip-done";
+            hChip.textContent = "✓ " + hitKeywords[hk];
+            hoKwEl.appendChild(hChip);
+        }
+        for (var mk = 0; mk < missingKeywords.length; mk++) {
+            var mChip = document.createElement('span');
+            mChip.className = "chip-miss";
+            mChip.textContent = "✗ " + missingKeywords[mk];
+            hoKwEl.appendChild(mChip);
+        }
+    }
+
     var doneContainer = document.getElementById('debriefDoneList');
     doneContainer.innerHTML = "";
     var doneItems = completedActions.slice();
@@ -2531,55 +2944,11 @@ function evaluateHandover() {
         }
     }
 
-    // Gesondertes Uebergabe-Debriefing befuellen
-    var hoTranscriptEl = document.getElementById('debriefHandoverTranscript');
-    var rawText = handoverRawParts.join(" ").trim();
-    hoTranscriptEl.textContent = rawText
-        ? ("„" + rawText + "“")
-        : "Kein gesprochener Uebergabetext aufgezeichnet (wurde die Uebergabe vor dem Abschluss gesprochen?).";
-
-    var hoStructEl = document.getElementById('debriefHandoverStructure');
-    hoStructEl.innerHTML = "";
-    for (var st = 0; st < structEval.checks.length; st++) {
-        var sc = structEval.checks[st];
-        var sChip = document.createElement('span');
-        sChip.className = sc.ok ? "chip-done" : "chip-miss";
-        sChip.textContent = (sc.ok ? "✓ " : "✗ ") + sc.label;
-        hoStructEl.appendChild(sChip);
-    }
-
-    var hoHitsEl = document.getElementById('debriefHandoverHits');
-    hoHitsEl.innerHTML = "";
-    if (hitKeywords.length === 0) {
-        hoHitsEl.innerHTML = "<span style='color:#94a3b8;font-size:0.8rem;'>Keine Schluesselbegriffe erkannt.</span>";
-    } else {
-        for (var hk = 0; hk < hitKeywords.length; hk++) {
-            var hChip = document.createElement('span');
-            hChip.className = "chip-done";
-            hChip.textContent = hitKeywords[hk];
-            hoHitsEl.appendChild(hChip);
-        }
-    }
-
-    var hoMissEl = document.getElementById('debriefHandoverMisses');
-    hoMissEl.innerHTML = "";
-    if (missingKeywords.length === 0) {
-        hoMissEl.innerHTML = "<span style='color:#bbf7d0;font-size:0.8rem;'>Alle wichtigen Uebergabe-Keywords wurden genannt!</span>";
-    } else {
-        for (var mk = 0; mk < missingKeywords.length; mk++) {
-            var mChip = document.createElement('span');
-            mChip.className = "chip-miss";
-            mChip.textContent = missingKeywords[mk];
-            hoMissEl.appendChild(mChip);
-        }
-    }
-
-    // Fehlende Massnahmen & Hinweise hervorheben
     var missingBlock = document.getElementById('debriefMissingBlock');
     var missingList = document.getElementById('debriefMissingList');
     missingList.innerHTML = "";
 
-    if (criticalIssues.length === 0) {
+    if (criticalIssues.length === 0 && missingKeywords.length === 0) {
         missingBlock.style.borderLeftColor = "var(--green)";
         missingBlock.style.borderColor = "rgba(34, 197, 94, 0.4)";
         missingBlock.style.background = "rgba(34, 197, 94, 0.08)";
@@ -2588,7 +2957,7 @@ function evaluateHandover() {
         var okLi = document.createElement('li');
         okLi.style.color = "#bbf7d0";
         okLi.style.fontWeight = "normal";
-        okLi.textContent = "Keine kritischen Luecken im Einsatzablauf – alle Basismassnahmen und Ebenen wurden erledigt.";
+        okLi.textContent = "Keine kritischen Luecken – alle Schluesselmassnahmen und Uebergabepunkte wurden erfasst.";
         missingList.appendChild(okLi);
     } else {
         missingBlock.style.borderLeftColor = "var(--red)";
@@ -2602,20 +2971,24 @@ function evaluateHandover() {
             li.textContent = criticalIssues[ci];
             missingList.appendChild(li);
         }
+        if (missingKeywords.length > 0) {
+            var kwLi = document.createElement('li');
+            kwLi.textContent = "In der RTW-Uebergabe nicht genannt: " + missingKeywords.join(", ");
+            missingList.appendChild(kwLi);
+        }
     }
 
     document.getElementById('debriefCard').classList.remove('hidden');
     document.getElementById('ratingControls').classList.remove('hidden');
     statusText.textContent = "Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.";
 
-    // Kurze Sprachausgabe zum Abschluss
     var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
     if (criticalIssues.length > 0) {
         spokenFeedback += "Achtung: " + criticalIssues[0] + " ";
     } else {
         spokenFeedback += "Alle kritischen Massnahmen wurden durchgefuehrt. ";
     }
-    spokenFeedback += "Uebergabe-Score " + score + " Prozent. " + currentScenario.debriefing;
+    spokenFeedback += "Uebergabe-Score " + combinedHandoverScore + " Prozent. " + currentScenario.debriefing;
     speak(spokenFeedback, "app");
 }
 
@@ -2657,18 +3030,21 @@ function buildFyrAppIcon() {
             ctx.fillStyle = shade;
             ctx.fillRect(0, 0, size, size);
 
-            ctx.font = '900 124px system-ui, -apple-system, sans-serif';
+            ctx.font = '900 94px system-ui, -apple-system, sans-serif';
             ctx.textBaseline = 'middle';
             ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
             ctx.shadowBlur = 16;
             ctx.shadowOffsetY = 4;
 
             var letters = [
+                { ch: 'N', color: '#f1f5f9' },
+                { ch: 'o', color: '#f1f5f9' },
+                { ch: ' ', color: '#f1f5f9' },
                 { ch: 'F', color: '#f1f5f9' },
                 { ch: 'Y', color: '#60a5fa' },
                 { ch: 'R', color: '#f1f5f9' }
             ];
-            var spacing = 8;
+            var spacing = 4;
             var totalW = 0;
             for (var i = 0; i < letters.length; i++) {
                 letters[i].w = ctx.measureText(letters[i].ch).width;
@@ -2689,8 +3065,8 @@ function buildFyrAppIcon() {
             if (touch) touch.href = dataUrl;
 
             var manifestObj = {
-                name: 'FYR – xABCDE Tactical Trainer',
-                short_name: 'FYR',
+                name: 'No FYR – xABCDE Tactical Trainer',
+                short_name: 'No FYR',
                 start_url: window.location.href,
                 display: 'standalone',
                 background_color: '#05070b',
