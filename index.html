@@ -96,9 +96,10 @@
         }
         .status-bar {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 8px;
             font-size: 0.85rem;
+            line-height: 1.38;
             color: var(--muted);
             margin-bottom: 8px;
         }
@@ -108,6 +109,7 @@
             border-radius: 50%;
             background: #334155;
             flex-shrink: 0;
+            margin-top: 4px;
         }
         .mic-dot.active {
             background: var(--green);
@@ -740,6 +742,8 @@
             border-radius: 14px;
             width: 100%;
             max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
             padding: 20px 18px;
             box-shadow: 0 16px 44px rgba(0, 0, 0, 0.92);
             text-align: left;
@@ -921,7 +925,7 @@
             <img src="reaper.png" alt="No FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
             <div class="hero-caption">
                 <span>Kein aktiver Einsatz</span>
-                <strong>NO FEAR &middot; FUCK YOU REAPER</strong>
+                <strong>NO FEAR · FUCK YOU REAPER</strong>
             </div>
         </div>
         <div class="dispatch-box hidden" id="dispatchBox">
@@ -977,7 +981,7 @@
         </div>
 
         <div class="debrief-block diagnosis">
-            <span class="debrief-label">Verdachtsdiagnose &amp; Leitlinie</span>
+            <span class="debrief-label">Verdachtsdiagnose & Leitlinie</span>
             <div id="debriefDiagnosisText"></div>
         </div>
 
@@ -994,7 +998,7 @@
         </div>
 
         <div class="debrief-block missing" id="debriefMissingBlock">
-            <span class="debrief-label">Fehlende Massnahmen &amp; Hinweise</span>
+            <span class="debrief-label">Fehlende Massnahmen & Hinweise</span>
             <ul class="debrief-list" id="debriefMissingList"></ul>
         </div>
     </div>
@@ -1014,52 +1018,52 @@
     <div class="card">
         <div class="pocket-card-head">
             <strong>xABCDE Taschenkarte</strong>
-            <span>Sprachbefehle &rarr; ? Briefing</span>
+            <span>Sprachbefehle → ? Briefing</span>
         </div>
         <div class="pocket-grid">
             <div class="pocket-row x-bleed">
                 <div class="pocket-key">X</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Xtreme Bleeding:</span> 5&times; Blutcheck (Hals, Arme, Beine) &rarr; Hands on Red &rarr; Tourniquet, Druckverband, Tamponade
+                    <span class="pocket-title">Xtreme Bleeding:</span> 5× Blutcheck (Hals, Arme, Beine) → Hands on Red → Tourniquet, Druckverband, Tamponade
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">A</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Airway:</span> Atemweg/Rachen &rarr; Esmarch, Absaugen, Guedel/Wendl, Larynxtubus/i-gel, Seitenlage (CPR / AED)
+                    <span class="pocket-title">Airway:</span> Atemweg/Rachen → Esmarch, Absaugen, Guedel/Wendl, Larynxtubus/i-gel, Seitenlage (CPR / AED)
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">B</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Breathing:</span> Thorax/Ruecken/Leiste, Atemfrequenz, Auskultation, SpO2 &rarr; O2, Chest Seal, Oberkoerper hoch
+                    <span class="pocket-title">Breathing:</span> Thorax/Ruecken/Leiste, Atemfrequenz, Auskultation, SpO2 → O2, Chest Seal, Oberkoerper hoch
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">C</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Circulation:</span> Radialispuls, Pulsfrequenz, Blutdruck, Rekap-Zeit &rarr; Schocklage / Kreislaufstabilisierung
+                    <span class="pocket-title">Circulation:</span> Radialispuls, Pulsfrequenz, Blutdruck, Rekap-Zeit → Schocklage / Kreislaufstabilisierung
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">D</div>
                 <div class="pocket-body">
                     <span class="pocket-title">Disability:</span> Bewusstsein, Pupillen, BZ
-                    <span class="pocket-subschema"><strong>BEFAST:</strong> Balance &middot; Eyes &middot; Face &middot; Arms &middot; Speech &middot; Time</span>
+                    <span class="pocket-subschema"><strong>BEFAST:</strong> Balance · Eyes · Face · Arms · Speech · Time</span>
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">E</div>
                 <div class="pocket-body">
                     <span class="pocket-title">Exposure:</span> Bodycheck (Kopf–Fuss), Waermeerhalt
-                    <span class="pocket-subschema"><strong>SAMPLER:</strong> Symptoms &middot; Allergies &middot; Medication &middot; Past medical history &middot; Last oral intake &middot; Events &middot; Risk factors</span>
+                    <span class="pocket-subschema"><strong>SAMPLER:</strong> Symptoms · Allergies · Medication · Past medical history · Last oral intake · Events · Risk factors</span>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="version-footer">
-        No FYR <span>v1.5</span> &middot; <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour, Wake Lock &amp; Entlastungspunktion-Toggle</span>
+        No FYR <span>v1.5</span> · <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour, Wake Lock & iPhone-Mikrofonhilfe</span>
     </div>
 </div>
 
@@ -1068,16 +1072,19 @@
     <div class="welcome-card">
         <h2 class="welcome-title">Herzlich willkommen, First Responder!</h2>
         <p class="welcome-body">
-            Ich bin dein Moderator und Buddy fuer das xABCDE-Training. Behandle mich wie einen echten Partner an deiner Seite: Sprich deine Untersuchungen und Massnahmen einfach aus &ndash; ich gebe dir die Rueckmeldungen zur Lage, bestaetige deine Schritte und unterstuetze dich bis zur RTW-Uebergabe.
+            Ich bin dein Moderator und Buddy fuer das xABCDE-Training. Behandle mich wie einen echten Partner an deiner Seite: Sprich deine Untersuchungen und Massnahmen einfach aus – ich gebe dir die Rueckmeldungen zur Lage, bestaetige deine Schritte und unterstuetze dich bis zur RTW-Uebergabe.
         </p>
         <p class="welcome-body">
-            Keine Angst &ndash; du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
+            Keine Angst – du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
         </p>
         <p class="welcome-tip">
             <strong>Display-Hinweis:</strong> Waehrend eines aktiven Einsatzes haelt die App den Bildschirm ueber Wake Lock wach, damit das Mikrofon bei laengeren Faellen nicht durch die automatische Displaysperre abgeschaltet wird. Falls dein Smartphone das uebersteuert (z. B. durch Energiesparmodus), musst du das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones anpassen.
         </p>
         <p class="welcome-tip">
-            <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten &ndash; teste am besten beides im direkten Vergleich.
+            <strong>iPhone-Mikrofon (iOS):</strong> Falls das Mikrofon auf dem iPhone nicht anspringt, aktiviere unter <em>Einstellungen → Allgemein → Tastatur</em> die <strong>Diktierfunktion</strong> und erlaube <em>Einstellungen → Apps → Safari → Mikrofon</em> (andere iOS-Browser nutzen ebenfalls WebKit). Mehr dazu unter <strong>? Briefing</strong>.
+        </p>
+        <p class="welcome-tip">
+            <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten – teste am besten beides im direkten Vergleich.
         </p>
         <div class="welcome-punch">
             <span class="nofyr-brand">No F<span>Y</span>R</span>
@@ -1095,7 +1102,7 @@
 <div class="tour-center-box hidden" id="tourBox">
     <span class="tour-step-badge" id="tourStepBadge">Schritt 1 von 3</span>
     <h3 id="tourStepTitle">Tiefere Briefing-Informationen</h3>
-    <p id="tourStepText">Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.</p>
+    <p id="tourStepText">Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, iPhone-Mikrofonhilfe, Funk-Tipps und ein Beispiel-Protokoll.</p>
     <div class="tour-actions">
         <button class="secondary" type="button" onclick="finishOnboarding()">Ueberspringen</button>
         <button type="button" id="tourNextBtn" onclick="nextSpotlightStep()">Weiter</button>
@@ -1107,26 +1114,33 @@
     <div class="modal-card">
         <div class="modal-header">
             <div style="display:flex; align-items:center; flex-wrap:wrap;">
-                <h2 id="modalTitle">No FYR – Einsatz-Briefing &amp; Sprachbefehle</h2>
+                <h2 id="modalTitle">No FYR – Einsatz-Briefing & Sprachbefehle</h2>
                 <span class="modal-version-tag">v1.5</span>
             </div>
             <button class="close-x" type="button" onclick="toggleGuide(false)">X</button>
         </div>
 
         <div class="guide-section">
-            <h3>Design- &amp; Funktions-Aenderungen (v1.5)</h3>
+            <h3>Design- & Funktions-Aenderungen (v1.5)</h3>
             <ul>
-                <li><strong>Erststart-Willkommen &amp; Spotlight-Tour:</strong> Persoenliches Willkommensfenster im <strong>No F<span style="color:var(--blue);">Y</span>R</strong>-Stil mit anschliessendem 3-Schritte-Rundgang zu <em>? Briefing</em>, <em>Entlastungspunktion</em> und <em>Einsatzuebernahme</em>.</li>
+                <li><strong>Erststart-Willkommen & Spotlight-Tour:</strong> Persoenliches Willkommensfenster im <strong>No F<span style="color:var(--blue);">Y</span>R</strong>-Stil mit anschliessendem 3-Schritte-Rundgang zu <em>? Briefing</em>, <em>Entlastungspunktion</em> und <em>Einsatzuebernahme</em>.</li>
                 <li><strong>Optionaler Entlastungspunktion-Toggle:</strong> Direkt auf dem Hauptbildschirm schaltbar (standardmaessig <strong>AUS</strong>). Nur wenn aktiviert, waehlt der Zufallsgenerator Sachverhalte mit Spannungspneumothorax-Entlastung aus.</li>
             </ul>
         </div>
 
         <div class="guide-section">
-            <h3>1. Technik &amp; Funkdisziplin</h3>
+            <h3>1. Technik & Funkdisziplin</h3>
             <ul>
                 <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
-                <li><strong>Display-Timeout &amp; Wake Lock:</strong> Waehrend eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Uebersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones eingestellt werden.</li>
-                <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert &ndash; gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
+                <li><strong>iPhone / iOS-Mikrofon (Fehlerbehebung):</strong>
+                    <ul>
+                        <li><strong>Diktierfunktion aktivieren:</strong> Unter <em>Einstellungen → Allgemein → Tastatur</em> die Option <strong>Diktierfunktion</strong> einschalten (wird unter iOS fuer die Web-Spracherkennung benoetigt).</li>
+                        <li><strong>Mikrofon & Website freigeben:</strong> Unter <em>Einstellungen → Apps → Safari → Mikrofon</em> den Zugriff erlauben und in Safari links in der Adressleiste unter <em>Website-Einstellungen</em> das Mikrofon freigeben.</li>
+                        <li><strong>Wichtiger iOS-Hinweis:</strong> Auf dem iPhone nutzen auch Chrome, Edge und Firefox intern Apples WebKit-Engine – es gelten dieselben iOS-Einstellungen wie in Safari.</li>
+                    </ul>
+                </li>
+                <li><strong>Display-Timeout & Wake Lock:</strong> Waehrend eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Uebersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones eingestellt werden.</li>
+                <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert – gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
                 <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
             </ul>
         </div>
@@ -1135,40 +1149,40 @@
             <h3>2. Cheat-Sheet aller Sprachbefehle nach Ebenen</h3>
             <div class="cheatsheet-grid">
                 <div class="cs-row">
-                    <strong>Erstkontakt &amp; Allgemeines</strong>
-                    <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> &bull; <em>„Notarzt nachfordern / NEF“</em> &bull; <em>„Waermeerhalt / Rettungsdecke“</em>
+                    <strong>Erstkontakt & Allgemeines</strong>
+                    <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> • <em>„Notarzt nachfordern / NEF“</em> • <em>„Waermeerhalt / Rettungsdecke“</em>
                 </div>
                 <div class="cs-row">
                     <strong>X – Xtreme Bleeding (Kritische Blutung)</strong>
-                    5&times; <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) &bull; Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> &bull; Versorgung: <em>„Tourniquet“</em> (nicht am Hals), <em>„Druckverband“</em>, <em>„Wundtamponade“</em> &bull; Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
+                    5× <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) • Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> • Versorgung: <em>„Tourniquet“</em> (nicht am Hals), <em>„Druckverband“</em>, <em>„Wundtamponade“</em> • Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>A – Airway (Atemweg)</strong>
-                    <em>„Mundraum / Rachen / Atemweg checken“</em> &bull; Sicherung: <em>„Esmarch-Handgriff“</em>, <em>„Absaugen“</em>, <em>„Guedel-Tubus“</em>, <em>„Wendl-Tubus“</em>, <em>„Larynxtubus“</em>, <em>„i-gel“</em>, <em>„Stabile Seitenlage“</em> &bull; Abschluss: <em>„Kein A-Problem“</em> / <em>„A-Problem gesichert“</em>
+                    <em>„Mundraum / Rachen / Atemweg checken“</em> • Sicherung: <em>„Esmarch-Handgriff“</em>, <em>„Absaugen“</em>, <em>„Guedel-Tubus“</em>, <em>„Wendl-Tubus“</em>, <em>„Larynxtubus“</em>, <em>„i-gel“</em>, <em>„Stabile Seitenlage“</em> • Abschluss: <em>„Kein A-Problem“</em> / <em>„A-Problem gesichert“</em>
                 </div>
                 <div class="cs-row">
                     <strong>B – Breathing (Atmung)</strong>
-                    Inspektion (10–30 s): <em>„Oberkoerper / Thorax / Ruecken / Leiste checken“</em> &bull; Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) &bull; Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) &bull; Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
+                    Inspektion (10–30 s): <em>„Oberkoerper / Thorax / Ruecken / Leiste checken“</em> • Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) • Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) • Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>C – Circulation (Kreislauf)</strong>
-                    <em>„Radialispuls tasten“</em> &bull; <em>„Puls auszaehlen“</em> (10 s Tonmessung) &bull; <em>„Blutdruck / Kreislauf“</em> &bull; <em>„Recap-Zeit“</em> &bull; Massnahme: <em>„Schocklage / Beine hoch“</em> &bull; Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
+                    <em>„Radialispuls tasten“</em> • <em>„Puls auszaehlen“</em> (10 s Tonmessung) • <em>„Blutdruck / Kreislauf“</em> • <em>„Recap-Zeit“</em> • Massnahme: <em>„Schocklage / Beine hoch“</em> • Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>D – Disability (Neurologie)</strong>
-                    <em>„Blutzucker / BZ“</em> &bull; <em>„Pupillenreaktion“</em> &bull; <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstoerung, Laecheln, Armvorhalte, Sprache pruefen</em>) &bull; Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
+                    <em>„Blutzucker / BZ“</em> • <em>„Pupillenreaktion“</em> • <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstoerung, Laecheln, Armvorhalte, Sprache pruefen</em>) • Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>E – Exposure &amp; Anamnese</strong>
-                    <em>„Ich fuehre einen Bodycheck durch“</em> / <em>„Koerper komplett von Kopf bis Fuß untersuchen“</em> (12 s) &bull; <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> &bull; <em>„Symptombeginn / Last Seen Well“</em> &bull; Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
+                    <strong>E – Exposure & Anamnese</strong>
+                    <em>„Ich fuehre einen Bodycheck durch“</em> / <em>„Koerper komplett von Kopf bis Fuß untersuchen“</em> (12 s) • <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> • <em>„Symptombeginn / Last Seen Well“</em> • Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>Reanimation, Team-CPR &amp; AED</strong>
-                    <em>„Herzdruckmassage starten“</em> &bull; <em>„30 zu 2“</em> &bull; <em>„Beatmungsbeutel anschliessen“</em> &bull; Rollenwechsel: <em>„Buddy uebernimmt Herzdruckmassage / Beatmung“</em>, <em>„Wechsel“</em> &bull; AED: <em>„Hol einen AED“</em> (App-AED) oder <em>„Ich klebe Pads“</em> (eigener AED-Trainer), <em>„Kein AED“</em>, <em>„Schock abgeben“</em>
+                    <strong>Reanimation, Team-CPR & AED</strong>
+                    <em>„Herzdruckmassage starten“</em> • <em>„30 zu 2“</em> • <em>„Beatmungsbeutel anschliessen“</em> • Rollenwechsel: <em>„Buddy uebernimmt Herzdruckmassage / Beatmung“</em>, <em>„Wechsel“</em> • AED: <em>„Hol einen AED“</em> (App-AED) oder <em>„Ich klebe Pads“</em> (eigener AED-Trainer), <em>„Kein AED“</em>, <em>„Schock abgeben“</em>
                 </div>
                 <div class="cs-row">
                     <strong>RTW-Uebergabe</strong>
-                    Start: <em>„Uebergabe an den RTW“</em> &bull; Nenne Verdacht, xABCDE-Befunde, Vitalwerte, Massnahmen &amp; SAMPLER &bull; Ende: <em>„Uebergabe fertig“</em> oder Button <em>„Uebergabe auswerten“</em>
+                    Start: <em>„Uebergabe an den RTW“</em> • Nenne Verdacht, xABCDE-Befunde, Vitalwerte, Massnahmen & SAMPLER • Ende: <em>„Uebergabe fertig“</em> oder Button <em>„Uebergabe auswerten“</em>
                 </div>
             </div>
         </div>
@@ -1176,13 +1190,13 @@
         <div class="guide-section">
             <h3>3. Beispiel-Durchlauf</h3>
             <div class="example-flow">
-                <strong>Du:</strong> „Patient ansprechen.“ &rarr; <em>Lage antwortet</em><br>
-                <strong>Du:</strong> 5&times; „Kein Blut, keine Wunde.“ &rarr; „Kein X-Problem, weiter mit A.“<br>
-                <strong>Du:</strong> „Mundraum und Atemweg checken.“ &rarr; „Atemweg gesichert, weiter mit B.“<br>
+                <strong>Du:</strong> „Patient ansprechen.“ → <em>Lage antwortet</em><br>
+                <strong>Du:</strong> 5× „Kein Blut, keine Wunde.“ → „Kein X-Problem, weiter mit A.“<br>
+                <strong>Du:</strong> „Mundraum und Atemweg checken.“ → „Atemweg gesichert, weiter mit B.“<br>
                 <strong>Du:</strong> „Oberkoerper, Ruecken und Leiste checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
                 <strong>Du:</strong> „Radialispuls tasten, Blutdruck und Recap-Zeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
-                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ &rarr; „E-Problem unter Kontrolle.“<br>
-                <strong>Du:</strong> „Uebergabe an den RTW.“ &rarr; <em>Deine Uebergabe sprechen</em> &rarr; „Uebergabe fertig.“
+                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ → „E-Problem unter Kontrolle.“<br>
+                <strong>Du:</strong> „Uebergabe an den RTW.“ → <em>Deine Uebergabe sprechen</em> → „Uebergabe fertig.“
             </div>
         </div>
 
@@ -1198,6 +1212,36 @@
 var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
+
+var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function setStatusMessage(msg, colorHex) {
+    if (!statusText) return;
+    statusText.style.color = colorHex || '';
+    statusText.textContent = msg;
+}
+
+function getMicErrorGuidance(errCode) {
+    var baseIosHint = "iPhone-Hilfe: 1) Einstellungen > Allgemein > Tastatur > Diktierfunktion aktivieren, 2) Einstellungen > Apps > Safari > Mikrofon erlauben (Details unter ? Briefing).";
+    if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+        return isIOS
+            ? ("Mikrofon oder Diktierfunktion auf dem iPhone blockiert/deaktiviert. " + baseIosHint)
+            : "Mikrofonzugriff verweigert – bitte Mikrofonberechtigung im Browser erlauben.";
+    }
+    if (errCode === 'audio-capture') {
+        return isIOS
+            ? ("Kein aktives Mikrofon erkannt (z. B. Headset/Bluetooth pruefen). " + baseIosHint)
+            : "Kein Mikrofon gefunden oder durch eine andere App belegt.";
+    }
+    if (errCode === 'network') {
+        return isIOS
+            ? ("Netzwerk-/Sprachdienst-Fehler auf iOS (Diktierfunktion & Verbindung pruefen). " + baseIosHint)
+            : "Netzwerkfehler bei der Spracherkennung – Verbindung pruefen.";
+    }
+    return isIOS
+        ? ("Spracherkennung unterbrochen (" + (errCode || "unbekannt") + "). " + baseIosHint)
+        : ("Spracherkennung-Hinweis (" + (errCode || "unbekannt") + ") – bitte erneut sprechen oder Befehl wiederholen.");
+}
 
 // Optionaler Toggle: Entlastungspunktion (Spannungspneumothorax) – Standard: AUS
 var allowTensionPneumo = false;
@@ -1244,11 +1288,10 @@ function getEligibleScenarios() {
 function updateReadyStatusText() {
     if (!statusText || mode !== "idle") return;
     if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
-        statusText.style.color = '#ef4444';
-        statusText.textContent = 'Fehler: szenarien.js wurde nicht gefunden!';
+        setStatusMessage('Fehler: szenarien.js wurde nicht gefunden!', '#ef4444');
     } else {
         var eligibleCount = getEligibleScenarios().length;
-        statusText.textContent = 'Bereit (' + eligibleCount + ' Einsaetze aktiv). Druecke Einsatzuebernahme.';
+        setStatusMessage('Bereit (' + eligibleCount + ' Einsaetze aktiv). Druecke Einsatzuebernahme.', '');
     }
 }
 
@@ -1263,7 +1306,7 @@ var tourSteps = [
         position: "bottom",
         badge: "Schritt 1 von 3",
         title: "Tiefere Briefing-Informationen",
-        text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, Funk-Tipps und ein Beispiel-Protokoll.",
+        text: "Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, iPhone-Mikrofonhilfe, Funk-Tipps und ein Beispiel-Protokoll.",
         btnLabel: "Weiter"
     },
     {
@@ -1366,7 +1409,7 @@ if (typeof SCENARIOS !== 'undefined') {
     }
 }
 
-var currentScenario = null, startTime = null, timerInterval = null, thoraxSearchTimer = null, bodycheckTimer = null, speakFallbackTimer = null;
+var currentScenario = null, startTime = null, timerInterval = null, thoraxSearchTimer = null, bodycheckTimer = null, speakFallbackTimer = null, micRestartTimer = null;
 var interventionDone = false, isWorse = false;
 var schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
 var completedActions = [];
@@ -1405,6 +1448,9 @@ function releaseWakeLock() {
 document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible' && (mode === "active" || mode === "handover")) {
         requestWakeLock();
+        if (recognition && !isSpeaking) {
+            scheduleMicStart(isIOS ? 350 : 120, isIOS);
+        }
     }
 });
 
@@ -1943,11 +1989,11 @@ function playBreathingAudio(rrPerMin, soundType) {
         }
         src.connect(flt); flt.connect(gain); gain.connect(audioCtx.destination);
         isSpeaking = true;
-        statusText.textContent = "10-Sekunden-Messung laeuft... Zaehle mit!";
+        setStatusMessage("10-Sekunden-Messung laeuft... Zaehle mit!", '');
         src.start(now); src.stop(now + duration);
         setTimeout(function() {
             isSpeaking = false; waitingForRRCount = true; banner.classList.add('hidden');
-            statusText.textContent = "Messung beendet - nenne Atemfrequenz!";
+            setStatusMessage("Messung beendet - nenne Atemfrequenz!", '');
             speak("10 Sekunden sind um. Wie hoch ist die Atemfrequenz pro Minute?", "app");
         }, 10200);
     } catch (e) {
@@ -1990,10 +2036,10 @@ function playPulseAudio(hrPerMin) {
             osc.stop(now + t + 0.12);
         }
         isSpeaking = true;
-        statusText.textContent = "10-Sekunden-Pulsmessung laeuft... Zaehle mit!";
+        setStatusMessage("10-Sekunden-Pulsmessung laeuft... Zaehle mit!", '');
         setTimeout(function() {
             isSpeaking = false; waitingForHRCount = true; banner.classList.add('hidden');
-            statusText.textContent = "Pulsmessung beendet - nenne Pulsfrequenz!";
+            setStatusMessage("Pulsmessung beendet - nenne Pulsfrequenz!", '');
             speak("10 Sekunden sind um. Wie hoch ist die Pulsfrequenz pro Minute?", "app");
         }, 10200);
     } catch (e) {
@@ -2002,22 +2048,59 @@ function playPulseAudio(hrPerMin) {
     }
 }
 
+function scheduleMicStart(delayMs, resetFirst) {
+    clearTimeout(micRestartTimer);
+    if (!recognition || mode === "idle") return;
+    micRestartTimer = setTimeout(function() {
+        if (!recognition || mode === "idle") return;
+        try {
+            if (resetFirst) recognition.abort();
+        } catch (e) {}
+        setTimeout(function() {
+            if (!recognition || mode === "idle") return;
+            try { recognition.start(); } catch (e) {}
+        }, resetFirst ? 180 : 0);
+    }, delayMs || 80);
+}
+
 function initSpeechRecognition() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { statusText.textContent = "Browser unterstuetzt keine Spracherkennung."; return false; }
+    if (!SR) {
+        var noSrMsg = isIOS
+            ? "Spracherkennung unter iOS nicht verfuegbar. Pruefe Einstellungen > Allgemein > Tastatur > Diktierfunktion und Einstellungen > Apps > Safari > Mikrofon (? Briefing)."
+            : "Browser unterstuetzt keine Spracherkennung.";
+        setStatusMessage(noSrMsg, '#ef4444');
+        addLog(noSrMsg, "alert");
+        return false;
+    }
     recognition = new SR();
     recognition.lang = 'de-DE';
-    recognition.continuous = true;
+    recognition.continuous = !isIOS;
     recognition.interimResults = false;
     recognition.onstart = function() {
         micDot.classList.add('active');
         if (!waitingForRRCount && !waitingForHRCount) {
-            statusText.textContent = mode === "handover" ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)" : "Mikrofon aktiv - Buddy hoert zu.";
+            setStatusMessage(
+                mode === "handover"
+                    ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)"
+                    : "Mikrofon aktiv - Buddy hoert zu.",
+                ''
+            );
         }
     };
     recognition.onend = function() {
         micDot.classList.remove('active');
-        if (mode !== "idle") setTimeout(function() { try { recognition.start(); } catch (e) {} }, 80);
+        if (mode !== "idle") scheduleMicStart(isIOS ? 350 : 80, isIOS);
+    };
+    recognition.onerror = function(event) {
+        micDot.classList.remove('active');
+        var errCode = (event && event.error) ? event.error : "";
+        if (errCode === 'no-speech') return;
+        var guidance = getMicErrorGuidance(errCode);
+        setStatusMessage(guidance, '#ef4444');
+        if (errCode === 'not-allowed' || errCode === 'service-not-allowed' || errCode === 'audio-capture') {
+            addLog(guidance, "alert");
+        }
     };
     recognition.onresult = function(event) {
         if (isSpeaking) return;
@@ -2039,7 +2122,7 @@ function startScenario() {
         toggleGuide(false);
         loadVoices();
         resetAedState();
-        clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer); clearTimeout(speakFallbackTimer);
+        clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer); clearTimeout(speakFallbackTimer); clearTimeout(micRestartTimer);
 
         var pool = [];
         for (var i = 0; i < eligible.length; i++) {
@@ -2103,7 +2186,7 @@ function startScenario() {
         setTimeout(function() {
             unlockAudioContext();
             if (!recognition) initSpeechRecognition();
-            if (recognition) { try { recognition.start(); } catch (e) {} }
+            if (recognition) { try { recognition.start(); } catch (e) { setStatusMessage(getMicErrorGuidance('not-allowed'), '#ef4444'); } }
             speak(currentScenario.dispatch + " Starte jetzt mit deiner Beurteilung.", "app");
         }, 100);
     } catch (err) {
@@ -2793,7 +2876,7 @@ function triggerHandoverMode() {
     handoverTranscript = ""; handoverRawTranscript = "";
     document.getElementById('handoverCard').classList.remove('hidden');
     updateLiveHandoverUi();
-    statusText.textContent = "Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.";
+    setStatusMessage("Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.", '');
     speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
 }
 
@@ -2875,7 +2958,7 @@ function evaluateHandover() {
     mode = "idle";
     releaseWakeLock();
     clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
-    clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
+    clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer); clearTimeout(micRestartTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
     document.getElementById('handoverCard').classList.add('hidden');
 
@@ -2956,13 +3039,13 @@ function evaluateHandover() {
         hoTransEl.textContent = "„Keine Sprachaufnahme vorhanden.“";
     } else {
         var structParts = [
-            (structureEval.hasDiagnosis ? "&#10003; Verdacht/Grund" : "&#10007; Verdacht/Grund"),
-            (structureEval.hasAbcde ? "&#10003; xABCDE-Befunde" : "&#10007; xABCDE-Befunde"),
-            (structureEval.hasVitals ? "&#10003; Vitalwerte" : "&#10007; Vitalwerte"),
-            (structureEval.hasActions ? "&#10003; Massnahmen" : "&#10007; Massnahmen"),
-            (structureEval.hasSampler ? "&#10003; SAMPLER" : "&#10007; SAMPLER")
+            (structureEval.hasDiagnosis ? "✓ Verdacht/Grund" : "✗ Verdacht/Grund"),
+            (structureEval.hasAbcde ? "✓ xABCDE-Befunde" : "✗ xABCDE-Befunde"),
+            (structureEval.hasVitals ? "✓ Vitalwerte" : "✗ Vitalwerte"),
+            (structureEval.hasActions ? "✓ Massnahmen" : "✗ Massnahmen"),
+            (structureEval.hasSampler ? "✓ SAMPLER" : "✗ SAMPLER")
         ];
-        hoStructEl.innerHTML = "<strong>Struktur (" + structureEval.structureScore + "%):</strong> " + structParts.join(" &bull; ");
+        hoStructEl.innerHTML = "<strong>Struktur (" + structureEval.structureScore + "%):</strong> " + structParts.join(" • ");
         hoTransEl.textContent = "Erkannter Text: „" + handoverRawTranscript.trim() + "“";
 
         for (var hk = 0; hk < hitKeywords.length; hk++) {
@@ -3036,7 +3119,7 @@ function evaluateHandover() {
 
     document.getElementById('debriefCard').classList.remove('hidden');
     document.getElementById('ratingControls').classList.remove('hidden');
-    statusText.textContent = "Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.";
+    setStatusMessage("Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.", '');
 
     var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
     if (criticalIssues.length > 0) {
