@@ -4,11 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>No FYR – xABCDE Tactical Trainer</title>
-<!-- Externe Falldatenbank -->
-<script src="szenarien.js"></script>
+    <style>
+        .hidden { display: none !important; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #05070b;
+            color: #f1f5f9;
+        }
+        #tourDimmer {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 900;
+        }
+        #tourBox {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 460px;
+            width: calc(100% - 32px);
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            z-index: 1001;
+        }
+        #tourBox.tour-pos-bottom {
+            bottom: auto;
+            top: 24px;
+        }
+        .tour-spotlight {
+            position: relative;
+            z-index: 950 !important;
+            box-shadow: 0 0 0 3px #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <div id="statusText">Bereit.</div>
+    <div id="micDot"></div>
+    <div id="liveHeardBox" class="hidden"></div>
+    <div id="timer">00:00</div>
 
-<!-- App-Logik -->
-<script>
+    <!-- Hier dein bestehendes HTML-Layout (Buttons, Schema-Pills, LogCard, HandoverCard, DebriefCard, Modals) einfügen -->
+
+    <div id="welcomeModal" class="hidden"></div>
+    <div id="tourDimmer" class="hidden"></div>
+    <div id="tourBox" class="hidden">
+        <div id="tourStepBadge"></div>
+        <h3 id="tourStepTitle"></h3>
+        <p id="tourStepText"></p>
+        <button id="tourNextBtn" type="button" onclick="nextSpotlightStep()">Weiter</button>
+    </div>
+
+    <!-- Externe Falldatenbank -->
+    <script src="szenarien.js"></script>
+
+    <!-- App-Logik -->
+    <script>
 var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
