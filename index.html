@@ -101,7 +101,7 @@
             font-size: 0.85rem;
             line-height: 1.38;
             color: var(--muted);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .mic-dot {
             width: 10px;
@@ -110,11 +110,32 @@
             background: #334155;
             flex-shrink: 0;
             margin-top: 4px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .mic-dot.active {
             background: var(--green);
             box-shadow: 0 0 10px var(--green);
             animation: pulse 1.5s infinite;
+        }
+        .mic-dot.ready-flash {
+            transform: scale(1.35);
+            box-shadow: 0 0 14px var(--green);
+        }
+        .live-heard {
+            font-size: 0.75rem;
+            color: #93c5fd;
+            background: var(--deep);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 6px;
+            padding: 5px 8px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .live-heard.paused {
+            color: var(--amber);
+            border-color: rgba(245, 158, 11, 0.4);
         }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
         .schema-pills { display: flex; gap: 5px; margin-bottom: 10px; }
@@ -531,24 +552,40 @@
             color: #020408;
         }
 
-        /* Kompakte xABCDE Taschenkarte (Self-Coaching) */
-        .pocket-card-head {
+        /* Einklappbare kompakte xABCDE Taschenkarte */
+        details.pocket-details {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+        details.pocket-details > summary {
+            list-style: none;
+            cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid var(--border);
-        }
-        .pocket-card-head strong {
             font-size: 0.78rem;
             letter-spacing: 0.9px;
             text-transform: uppercase;
             color: var(--blue);
+            font-weight: 800;
+            user-select: none;
         }
-        .pocket-card-head span {
+        details.pocket-details > summary::-webkit-details-marker { display: none; }
+        details.pocket-details > summary .pocket-meta {
             font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0.2px;
             color: var(--muted);
+        }
+        details.pocket-details[open] > summary {
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
         }
         .pocket-grid {
             display: flex;
@@ -913,6 +950,7 @@
             <div class="mic-dot" id="micDot"></div>
             <span id="statusText">Lade Skript...</span>
         </div>
+        <div class="live-heard hidden" id="liveHeardBox">Zuletzt gehoert: –</div>
         <div class="schema-pills">
             <div class="pill" id="pill-x">x</div>
             <div class="pill" id="pill-a">A</div>
@@ -939,7 +977,7 @@
         <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
-    <!-- Optionaler Trainings-Modi (Entlastungspunktion Toggle) -->
+    <!-- Optionaler Trainings-Modi (Entlastungspunktion Toggle – im aktiven Einsatz ausgeblendet) -->
     <div class="option-bar" id="pneumoOptionBar">
         <div class="option-text">
             <strong>Entlastungspunktion (Spannungspneumothorax)</strong>
@@ -1007,6 +1045,7 @@
         <button class="success" id="rateGoodBtn" type="button" onclick="rateScenario(true)">Sicher</button>
         <button class="secondary" id="rateBadBtn" type="button" onclick="rateScenario(false)">Unsicher</button>
     </div>
+    <button id="nextScenarioBtn" class="hidden" type="button" style="width: 100%; margin-bottom: 10px;" onclick="startScenario()">Naechster Einsatz</button>
 
     <div class="card hidden" id="logCard">
         <div class="log-wrapper">
@@ -1014,35 +1053,35 @@
         </div>
     </div>
 
-    <!-- Kompakte xABCDE Taschenkarte -->
-    <div class="card">
-        <div class="pocket-card-head">
-            <strong>xABCDE Taschenkarte</strong>
-            <span>Sprachbefehle → ? Briefing</span>
-        </div>
+    <!-- Einklappbare kompakte xABCDE Taschenkarte -->
+    <details class="pocket-details" id="pocketCardDetails" open>
+        <summary>
+            <span>xABCDE Taschenkarte</span>
+            <span class="pocket-meta">Ein-/Ausklappen · ? Briefing</span>
+        </summary>
         <div class="pocket-grid">
             <div class="pocket-row x-bleed">
                 <div class="pocket-key">X</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Xtreme Bleeding:</span> 5× Blutcheck (Hals, Arme, Beine) → Hands on Red → Tourniquet, Druckverband, Tamponade
+                    Hals und Extremitaeten checken. Blutungen kontrollieren.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">A</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Airway:</span> Atemweg/Rachen → Esmarch, Absaugen, Guedel/Wendl, Larynxtubus/i-gel, Seitenlage (CPR / AED)
+                    Atemweg/Rachen checken.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">B</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Breathing:</span> Thorax/Ruecken/Leiste, Atemfrequenz, Auskultation, SpO2 → O2, Chest Seal, Oberkoerper hoch
+                    Atemfrequenz, Lunge und Box checken · Pulsoxi.
                 </div>
             </div>
             <div class="pocket-row">
                 <div class="pocket-key">C</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Circulation:</span> Radialispuls, Pulsfrequenz, Blutdruck, Rekap-Zeit → Schocklage / Kreislaufstabilisierung
+                    Radialispuls, Recapzeit.
                 </div>
             </div>
             <div class="pocket-row">
@@ -1060,14 +1099,14 @@
                 </div>
             </div>
         </div>
-    </div>
+    </details>
 
     <div class="version-footer">
-        No FYR <span>v1.5</span> · <span>Design-Stand: Erststart-Willkommen, Spotlight-Tour, Wake Lock & iPhone-Mikrofonhilfe</span>
+        No FYR <span>v1.6</span> · <span>Kompakte Taschenkarte, Funkpause, Live-Erkennung & Naechster-Einsatz-Flow</span>
     </div>
 </div>
 
-<!-- Erststart-Willkommensfenster (Variante 3) -->
+<!-- Erststart-Willkommensfenster -->
 <div class="welcome-backdrop hidden" id="welcomeModal">
     <div class="welcome-card">
         <h2 class="welcome-title">Herzlich willkommen, First Responder!</h2>
@@ -1115,16 +1154,17 @@
         <div class="modal-header">
             <div style="display:flex; align-items:center; flex-wrap:wrap;">
                 <h2 id="modalTitle">No FYR – Einsatz-Briefing & Sprachbefehle</h2>
-                <span class="modal-version-tag">v1.5</span>
+                <span class="modal-version-tag">v1.6</span>
             </div>
             <button class="close-x" type="button" onclick="toggleGuide(false)">X</button>
         </div>
 
         <div class="guide-section">
-            <h3>Design- & Funktions-Aenderungen (v1.5)</h3>
+            <h3>Neu in v1.6</h3>
             <ul>
-                <li><strong>Erststart-Willkommen & Spotlight-Tour:</strong> Persoenliches Willkommensfenster im <strong>No F<span style="color:var(--blue);">Y</span>R</strong>-Stil mit anschliessendem 3-Schritte-Rundgang zu <em>? Briefing</em>, <em>Entlastungspunktion</em> und <em>Einsatzuebernahme</em>.</li>
-                <li><strong>Optionaler Entlastungspunktion-Toggle:</strong> Direkt auf dem Hauptbildschirm schaltbar (standardmaessig <strong>AUS</strong>). Nur wenn aktiviert, waehlt der Zufallsgenerator Sachverhalte mit Spannungspneumothorax-Entlastung aus.</li>
+                <li><strong>Funkpause & Weiter-Funken:</strong> Sage <em>„Funkpause“</em>, um kurz laut zu sortieren oder Notizen zu machen, und <em>„Weiter funken“</em> / <em>„Funk frei“</em>, wenn du wieder kommandieren willst.</li>
+                <li><strong>Live-Erkennung & Ready-Signal:</strong> Zeigt den zuletzt erkannten Text live an und gibt nach Sprachausgaben ein kurzes Ready-Signal, damit du nicht in die Ansage hineinsprichst.</li>
+                <li><strong>Kompakte, einklappbare Taschenkarte:</strong> Schlanke Begriffe inklusive <em>Box</em> fuer den Oberkoerper; im aktiven Einsatz wird der Entlastungspunktion-Toggle automatisch ausgeblendet.</li>
             </ul>
         </div>
 
@@ -1141,7 +1181,7 @@
                 </li>
                 <li><strong>Display-Timeout & Wake Lock:</strong> Waehrend eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Uebersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones eingestellt werden.</li>
                 <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert – gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
-                <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
+                <li><strong>Funkdisziplin:</strong> Warte kurz auf das Ready-Signal am Mikrofonpunkt, bis die App bzw. dein Buddy fertig ausgesprochen hat. Mit <em>„Funkpause“</em> kannst du das Mithoeren kurz pausieren.</li>
             </ul>
         </div>
 
@@ -1149,31 +1189,31 @@
             <h3>2. Cheat-Sheet aller Sprachbefehle nach Ebenen</h3>
             <div class="cheatsheet-grid">
                 <div class="cs-row">
-                    <strong>Erstkontakt & Allgemeines</strong>
-                    <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> • <em>„Notarzt nachfordern / NEF“</em> • <em>„Waermeerhalt / Rettungsdecke“</em>
+                    <strong>Erstkontakt, Funkpause & Allgemeines</strong>
+                    <em>„Funkpause“</em> / <em>„Weiter funken“</em> • <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> • <em>„Notarzt nachfordern / NEF“</em> • <em>„Waermeerhalt / Rettungsdecke“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>X – Xtreme Bleeding (Kritische Blutung)</strong>
+                    <strong>X – Xtreme Bleeding (Hals & Extremitaeten checken, Blutungen kontrollieren)</strong>
                     5× <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) • Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> • Versorgung: <em>„Tourniquet“</em> (nicht am Hals), <em>„Druckverband“</em>, <em>„Wundtamponade“</em> • Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>A – Airway (Atemweg)</strong>
+                    <strong>A – Airway (Atemweg/Rachen checken)</strong>
                     <em>„Mundraum / Rachen / Atemweg checken“</em> • Sicherung: <em>„Esmarch-Handgriff“</em>, <em>„Absaugen“</em>, <em>„Guedel-Tubus“</em>, <em>„Wendl-Tubus“</em>, <em>„Larynxtubus“</em>, <em>„i-gel“</em>, <em>„Stabile Seitenlage“</em> • Abschluss: <em>„Kein A-Problem“</em> / <em>„A-Problem gesichert“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>B – Breathing (Atmung)</strong>
-                    Inspektion (10–30 s): <em>„Oberkoerper / Thorax / Ruecken / Leiste checken“</em> • Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) • Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) • Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
+                    <strong>B – Breathing (Atemfrequenz, Lunge und Box checken · Pulsoxi)</strong>
+                    Box/Inspektion (10–30 s): <em>„Box / Oberkoerper / Thorax / Ruecken / Leiste checken“</em> • Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) • Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) • Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>C – Circulation (Kreislauf)</strong>
+                    <strong>C – Circulation (Radialispuls, Recapzeit)</strong>
                     <em>„Radialispuls tasten“</em> • <em>„Puls auszaehlen“</em> (10 s Tonmessung) • <em>„Blutdruck / Kreislauf“</em> • <em>„Recap-Zeit“</em> • Massnahme: <em>„Schocklage / Beine hoch“</em> • Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>D – Disability (Neurologie)</strong>
+                    <strong>D – Disability (Neurologie & BEFAST)</strong>
                     <em>„Blutzucker / BZ“</em> • <em>„Pupillenreaktion“</em> • <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstoerung, Laecheln, Armvorhalte, Sprache pruefen</em>) • Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>E – Exposure & Anamnese</strong>
+                    <strong>E – Exposure & SAMPLER</strong>
                     <em>„Ich fuehre einen Bodycheck durch“</em> / <em>„Koerper komplett von Kopf bis Fuß untersuchen“</em> (12 s) • <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> • <em>„Symptombeginn / Last Seen Well“</em> • Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
                 </div>
                 <div class="cs-row">
@@ -1193,8 +1233,8 @@
                 <strong>Du:</strong> „Patient ansprechen.“ → <em>Lage antwortet</em><br>
                 <strong>Du:</strong> 5× „Kein Blut, keine Wunde.“ → „Kein X-Problem, weiter mit A.“<br>
                 <strong>Du:</strong> „Mundraum und Atemweg checken.“ → „Atemweg gesichert, weiter mit B.“<br>
-                <strong>Du:</strong> „Oberkoerper, Ruecken und Leiste checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
-                <strong>Du:</strong> „Radialispuls tasten, Blutdruck und Recap-Zeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
+                <strong>Du:</strong> „Box, Ruecken und Leiste checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
+                <strong>Du:</strong> „Radialispuls tasten, Recapzeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
                 <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ → „E-Problem unter Kontrolle.“<br>
                 <strong>Du:</strong> „Uebergabe an den RTW.“ → <em>Deine Uebergabe sprechen</em> → „Uebergabe fertig.“
             </div>
@@ -1212,13 +1252,62 @@
 var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
+var liveHeardBox = document.getElementById('liveHeardBox');
 
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var commPaused = false;
+var lowConfidenceCount = 0;
 
 function setStatusMessage(msg, colorHex) {
     if (!statusText) return;
     statusText.style.color = colorHex || '';
     statusText.textContent = msg;
+}
+
+function setLiveHeardText(txt, isPaused) {
+    if (!liveHeardBox) return;
+    if (mode === "idle") {
+        liveHeardBox.classList.add('hidden');
+        liveHeardBox.classList.remove('paused');
+        return;
+    }
+    liveHeardBox.classList.remove('hidden');
+    liveHeardBox.classList.toggle('paused', !!isPaused);
+    liveHeardBox.textContent = txt;
+}
+
+function pulseMicReadyIndicator() {
+    if (!micDot) return;
+    micDot.classList.remove('ready-flash');
+    void micDot.offsetWidth;
+    micDot.classList.add('ready-flash');
+    setTimeout(function() {
+        if (micDot) micDot.classList.remove('ready-flash');
+    }, 450);
+}
+
+function playReadyCue() {
+    try {
+        unlockAudioContext();
+        if (!audioCtx) return;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(740, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.035, audioCtx.currentTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.09);
+    } catch (e) {}
+}
+
+function syncOptionBarVisibility() {
+    var bar = document.getElementById('pneumoOptionBar');
+    if (!bar) return;
+    bar.classList.toggle('hidden', mode !== "idle");
 }
 
 function getMicErrorGuidance(errCode) {
@@ -1255,6 +1344,7 @@ function updatePneumoToggleUi() {
 }
 
 function toggleTensionPneumo() {
+    if (mode !== "idle") return;
     allowTensionPneumo = !allowTensionPneumo;
     try { localStorage.setItem('fyr_tension_pneumo_enabled', allowTensionPneumo ? '1' : '0'); } catch (e) {}
     updatePneumoToggleUi();
@@ -1297,6 +1387,7 @@ function updateReadyStatusText() {
 
 updatePneumoToggleUi();
 updateReadyStatusText();
+syncOptionBarVisibility();
 
 // Erststart-Willkommen & 3-Schritte-Spotlight-Tour
 var tourStepIndex = 0;
@@ -1798,12 +1889,20 @@ function updateSchemaPills() {
     }
 }
 
+function onSpeechOutputFinished(callback) {
+    isSpeaking = false;
+    if (mode === "active" && !commPaused) {
+        playReadyCue();
+        pulseMicReadyIndicator();
+    }
+    if (callback) callback();
+}
+
 function speak(text, type, callback) {
     addLog(text, type || "app");
     clearTimeout(speakFallbackTimer);
     if (!('speechSynthesis' in window)) {
-        isSpeaking = false;
-        if (callback) callback();
+        onSpeechOutputFinished(callback);
         return;
     }
     try {
@@ -1823,13 +1922,12 @@ function speak(text, type, callback) {
             u.rate = 1.08;
         }
 
-        u.onend = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
-        u.onerror = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
+        u.onend = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
+        u.onerror = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
         window.speechSynthesis.speak(u);
-        speakFallbackTimer = setTimeout(function() { isSpeaking = false; }, Math.min(4800, Math.max(1600, text.length * 60)));
+        speakFallbackTimer = setTimeout(function() { onSpeechOutputFinished(callback); }, Math.min(4800, Math.max(1600, text.length * 60)));
     } catch (e) {
-        isSpeaking = false;
-        if (callback) callback();
+        onSpeechOutputFinished(callback);
     }
 }
 
@@ -2080,12 +2178,17 @@ function initSpeechRecognition() {
     recognition.onstart = function() {
         micDot.classList.add('active');
         if (!waitingForRRCount && !waitingForHRCount) {
-            setStatusMessage(
-                mode === "handover"
-                    ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)"
-                    : "Mikrofon aktiv - Buddy hoert zu.",
-                ''
-            );
+            if (commPaused) {
+                setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
+                setLiveHeardText("Funkpause aktiv (Befehle werden nicht ausgefuehrt)", true);
+            } else {
+                setStatusMessage(
+                    mode === "handover"
+                        ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)"
+                        : "Mikrofon aktiv - Buddy hoert zu.",
+                    ''
+                );
+            }
         }
     };
     recognition.onend = function() {
@@ -2104,9 +2207,12 @@ function initSpeechRecognition() {
     };
     recognition.onresult = function(event) {
         if (isSpeaking) return;
-        var transcript = event.results[event.results.length - 1][0].transcript;
+        var resObj = event.results[event.results.length - 1];
+        var transcript = resObj[0].transcript;
+        var conf = (typeof resObj[0].confidence === "number") ? resObj[0].confidence : 1;
+        setLiveHeardText("Zuletzt gehoert: „" + transcript.trim() + "“", commPaused);
         addLog(transcript, "user");
-        processCommand(transcript);
+        processCommand(transcript, conf);
     };
     return true;
 }
@@ -2131,6 +2237,7 @@ function startScenario() {
         }
         currentScenario = pool[Math.floor(Math.random() * pool.length)] || eligible[0];
         interventionDone = false; isWorse = false; waitingForRRCount = false; waitingForHRCount = false;
+        commPaused = false; lowConfidenceCount = 0;
         isReanimation = !!currentScenario.reanimation;
         cprStarted = false; ventilationStarted = false; cprPerformer = "none";
         befastChecked = false; onsetChecked = false; samplerChecked = false;
@@ -2168,6 +2275,7 @@ function startScenario() {
         hiddenThoraxSearching = false; hiddenThoraxFound = false; hiddenThoraxTreated = false;
 
         mode = "active";
+        syncOptionBarVisibility();
         requestWakeLock();
         handoverTranscript = ""; handoverRawTranscript = ""; logBox.innerHTML = "";
         document.getElementById('logCard').classList.remove('hidden');
@@ -2175,9 +2283,11 @@ function startScenario() {
         document.getElementById('handoverCard').classList.add('hidden');
         document.getElementById('debriefCard').classList.add('hidden');
         document.getElementById('ratingControls').classList.add('hidden');
+        document.getElementById('nextScenarioBtn').classList.add('hidden');
         document.getElementById('heroBox').classList.add('hidden');
         document.getElementById('dispatchBox').classList.remove('hidden');
         document.getElementById('dispatchText').textContent = currentScenario.dispatch;
+        setLiveHeardText("Zuletzt gehoert: warte auf Stimme...", false);
 
         startTime = Date.now();
         clearInterval(timerInterval);
@@ -2290,8 +2400,21 @@ function updateLiveHandoverUi() {
     }
 }
 
-function processCommand(cmd) {
+function processCommand(cmd, confidence) {
     var clean = normalizeText(cmd);
+    if (!clean) return;
+
+    if (commPaused) {
+        if (hasAny(clean, ["weiter funken", "funk frei", "funk fortsetzen", "funk an", "weiter gehts", "weiter geht es", "ich bin bereit"])) {
+            commPaused = false;
+            lowConfidenceCount = 0;
+            setStatusMessage("Mikrofon aktiv - Buddy hoert zu.", '');
+            setLiveHeardText("Funkpause beendet – Kommandos aktiv", false);
+            speak("Funkpause beendet, ich hoere wieder zu.", "buddy");
+        }
+        return;
+    }
+
     if (mode === "handover") {
         var endMatch = clean.match(/\b(uebergabe\s+(?:ist\s+)?(?:fertig|beendet|abgeschlossen|auswerten|ende)|rtw\s+uebergabe\s+fertig)\b/);
         if (endMatch) {
@@ -2310,10 +2433,19 @@ function processCommand(cmd) {
     }
     if (mode !== "active") return;
 
+    if (hasAny(clean, ["funkpause", "funk pause", "kurz pause", "sprechpause", "kurz sortieren", "kurz notieren"])) {
+        commPaused = true;
+        setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
+        setLiveHeardText("Funkpause aktiv – sag „Weiter funken“", true);
+        speak("Funkpause aktiv. Sag 'Weiter funken', wenn du wieder Kommandos geben willst.", "buddy");
+        return;
+    }
+
     if (waitingForRRCount) {
         var m = clean.match(/(\d+)/);
         if (m) {
             waitingForRRCount = false;
+            lowConfidenceCount = 0;
             var uRR = parseInt(m[1], 10);
             recordAction("Atemfrequenz gezaehlt (" + uRR + "/min)");
             if (Math.abs(uRR - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + uRR + " pro Minute korrekt.", "buddy");
@@ -2326,6 +2458,7 @@ function processCommand(cmd) {
         var hm = clean.match(/(\d+)/);
         if (hm) {
             waitingForHRCount = false;
+            lowConfidenceCount = 0;
             var uHR = parseInt(hm[1], 10);
             recordAction("Pulsfrequenz gezaehlt (" + uHR + "/min)");
             if (Math.abs(uHR - expectedHR) <= 4) speak("Verstanden, Pulsfrequenz " + uHR + " pro Minute korrekt.", "buddy");
@@ -2669,7 +2802,7 @@ function processCommand(cmd) {
         return;
     }
 
-    var thoraxRegions = ["oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stichwunde", "schusswunde"];
+    var thoraxRegions = ["box", "oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stichwunde", "schusswunde"];
     var thoraxVerbs = ["check", "untersuch", "pruef", "abtast", "freimach", "frei mach", "entkleid", "inspektion", "anschauen", "ansehen", "absuch", "suchen", "kontrollier"];
     if (hasAny(clean, thoraxRegions) && hasAny(clean, thoraxVerbs)) {
         if (hiddenThoraxSearching) { speak("Suche laeuft noch, schau weiter nach...", "buddy"); return; }
@@ -2678,10 +2811,10 @@ function processCommand(cmd) {
             return;
         }
         hiddenThoraxSearching = true;
-        recordAction("Oberkoerper/Ruecken/Leiste inspiziert");
+        recordAction("Box/Oberkoerper/Ruecken/Leiste inspiziert");
         var delaySec = Math.floor(Math.random() * 21) + 10;
-        addLog("Oberkoerper-, Ruecken- und Leisteninspektion laeuft (" + delaySec + "s)...", "buddy");
-        speak("Suche laeuft, pruefe Vorderseite, Flanken und Ruecken...", "buddy");
+        addLog("Box-, Ruecken- und Leisteninspektion laeuft (" + delaySec + "s)...", "buddy");
+        speak("Suche laeuft, pruefe Box, Flanken und Ruecken...", "buddy");
         clearTimeout(thoraxSearchTimer);
         thoraxSearchTimer = setTimeout(function() {
             hiddenThoraxSearching = false;
@@ -2696,7 +2829,7 @@ function processCommand(cmd) {
                     speak("Achtung! Einseitig fehlendes Atemgeraeusch, hypersonorer Klopfschall und gestaute Halsvenen!", "alert");
                 }
             } else {
-                speak(currentScenario.b_inspect || "Oberkoerper, Ruecken und Leiste unauffaellig.", "app");
+                speak(currentScenario.b_inspect || "Box, Ruecken und Leiste unauffaellig.", "app");
             }
         }, delaySec * 1000);
         return;
@@ -2808,7 +2941,7 @@ function processCommand(cmd) {
             return;
         }
         if (closedKey === "b" && hiddenThoraxSearching) {
-            speak("Warte kurz, die Inspektion von Oberkoerper und Ruecken laeuft noch!", "alert");
+            speak("Warte kurz, die Inspektion von Box und Ruecken laeuft noch!", "alert");
             return;
         }
         if (closedKey === "b" && hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
@@ -2862,6 +2995,12 @@ function processCommand(cmd) {
         samplerChecked = true;
         recordAction("Erhebung Ebene E");
         speak(currentScenario.e, "app");
+    } else {
+        lowConfidenceCount++;
+        if (lowConfidenceCount >= 2 || (typeof confidence === "number" && confidence < 0.45)) {
+            lowConfidenceCount = 0;
+            speak("Nicht genau verstanden – bitte Befehl kurz wiederholen.", "buddy");
+        }
     }
 }
 
@@ -2871,11 +3010,14 @@ function triggerHandoverMode() {
     clearTimeout(rtwArrivalTimer);
     hiddenThoraxSearching = false;
     bodycheckRunning = false;
+    commPaused = false;
     mode = "handover";
+    syncOptionBarVisibility();
     requestWakeLock();
     handoverTranscript = ""; handoverRawTranscript = "";
     document.getElementById('handoverCard').classList.remove('hidden');
     updateLiveHandoverUi();
+    setLiveHeardText("RTW-Uebergabe aktiv – sag am Ende 'Uebergabe fertig'", false);
     setStatusMessage("Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.", '');
     speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
 }
@@ -2956,6 +3098,9 @@ function analyzeHandoverStructure(transcript) {
 function evaluateHandover() {
     if (mode !== "handover" && mode !== "active") return;
     mode = "idle";
+    commPaused = false;
+    syncOptionBarVisibility();
+    setLiveHeardText("", false);
     releaseWakeLock();
     clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer); clearTimeout(micRestartTimer);
@@ -3119,6 +3264,7 @@ function evaluateHandover() {
 
     document.getElementById('debriefCard').classList.remove('hidden');
     document.getElementById('ratingControls').classList.remove('hidden');
+    document.getElementById('nextScenarioBtn').classList.remove('hidden');
     setStatusMessage("Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.", '');
 
     var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
